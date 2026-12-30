@@ -1,2135 +1,2053 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#09090f">
-<meta name="description" content="Welcome to the Brainrot Zone. Skibidi, Ohio, infinite rizz and absolutely zero productivity.">
-<title>SKIBIDI.EXE — Welcome to Ohio 💀</title>
-
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@400;500;600;700;800&display=swap');
-
-:root {
-  --bg: #09090f;
-  --surface: #12121c;
-  --surface-2: #191925;
-  --white: #f5f4ff;
-  --muted: #85849a;
-  --purple: #a855f7;
-  --pink: #ff3cac;
-  --cyan: #00f5d4;
-  --yellow: #faff00;
-  --green: #39ff88;
-  --red: #ff4565;
-  --border: rgba(255,255,255,.1);
-  --font: 'Space Grotesk', sans-serif;
-  --display: 'Syne', sans-serif;
-  --mono: 'Space Mono', monospace;
-  --radius: 18px;
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 90px;
-}
-
-body {
-  background: var(--bg);
-  color: var(--white);
-  font-family: var(--font);
-  overflow-x: hidden;
-  cursor: none;
-}
-
-button, a { font: inherit; }
-button { cursor: none; }
-a { color: inherit; text-decoration: none; }
-
-::selection {
-  background: var(--pink);
-  color: white;
-}
-
-#cursor {
-  position: fixed;
-  width: 13px;
-  height: 13px;
-  background: var(--cyan);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9999;
-  transform: translate(-50%,-50%);
-  mix-blend-mode: difference;
-}
-
-#cursor-ring {
-  position: fixed;
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--pink);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9998;
-  transform: translate(-50%,-50%);
-  transition: width .2s, height .2s;
-}
-
-.noise {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 100;
-  opacity: .035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
-}
-
-.grid-bg {
-  background-image:
-    linear-gradient(rgba(168,85,247,.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(168,85,247,.055) 1px, transparent 1px);
-  background-size: 45px 45px;
-}
-
-nav {
-  height: 76px;
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 500;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 6%;
-  background: rgba(9,9,15,.8);
-  backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--border);
-}
-
-.logo {
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: 23px;
-  letter-spacing: -1.5px;
-  cursor: pointer;
-}
-
-.logo span { color: var(--pink); }
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 29px;
-  font-family: var(--mono);
-  font-size: 10px;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.nav-links a { transition: color .2s; }
-.nav-links a:hover { color: var(--cyan); }
-
-.nav-status {
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--green);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.dot {
-  width: 7px;
-  height: 7px;
-  background: var(--green);
-  border-radius: 50%;
-  box-shadow: 0 0 12px var(--green);
-  animation: blink 1.5s infinite;
-}
-
-.menu-btn {
-  display: none;
-  background: transparent;
-  border: 0;
-  color: white;
-  font-size: 24px;
-}
-
-section { position: relative; }
-
-.hero {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  padding: 130px 8% 85px;
-  overflow: hidden;
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  width: 650px;
-  height: 650px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(168,85,247,.2), transparent 68%);
-  right: -100px;
-  top: 5%;
-  animation: pulse 7s infinite alternate;
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  width: 450px;
-  height: 450px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255,60,172,.12), transparent 70%);
-  left: -180px;
-  bottom: -180px;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  max-width: 760px;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 14px;
-  border: 1px solid rgba(0,245,212,.3);
-  background: rgba(0,245,212,.06);
-  color: var(--cyan);
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 2px;
-  margin-bottom: 35px;
-}
-
-.hero h1 {
-  font-family: var(--display);
-  font-size: clamp(58px, 9.5vw, 125px);
-  font-weight: 800;
-  letter-spacing: -8px;
-  line-height: .91;
-}
-
-.hero h1 .outline {
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255,255,255,.65);
-}
-
-.gradient-text {
-  background: linear-gradient(100deg, var(--pink), var(--purple), var(--cyan));
-  background-size: 200%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: gradient 5s infinite alternate;
-}
-
-.hero-subtitle {
-  margin-top: 27px;
-  max-width: 490px;
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 1.8;
-}
-
-.hero-subtitle strong { color: white; }
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 13px;
-  margin-top: 36px;
-}
-
-.btn {
-  padding: 15px 23px;
-  border: 0;
-  border-radius: 5px;
-  font-weight: 800;
-  font-size: 11px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  transition: transform .2s, box-shadow .2s, background .2s;
-}
-
-.btn:hover { transform: translateY(-4px) scale(1.02); }
-
-.btn-primary {
-  background: var(--cyan);
-  color: #080811;
-  box-shadow: 0 0 25px rgba(0,245,212,.2);
-}
-
-.btn-primary:hover { box-shadow: 0 0 35px rgba(0,245,212,.45); }
-
-.btn-secondary {
-  color: white;
-  background: rgba(255,255,255,.06);
-  border: 1px solid var(--border);
-}
-
-.hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 30px;
-  margin-top: 55px;
-}
-
-.meta-item {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.meta-item small {
-  font-family: var(--mono);
-  color: var(--muted);
-  font-size: 9px;
-}
-
-.meta-item strong {
-  color: var(--pink);
-  font-family: var(--mono);
-  font-size: 12px;
-}
-
-.hero-art {
-  position: absolute;
-  right: 7%;
-  top: 50%;
-  transform: translateY(-50%);
-  width: min(390px, 32vw);
-  aspect-ratio: 1;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-}
-
-.orbit {
-  position: absolute;
-  inset: 0;
-  border: 1px solid rgba(0,245,212,.22);
-  border-radius: 50%;
-  animation: spin 25s linear infinite;
-}
-
-.orbit::before, .orbit::after {
-  content: "";
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  background: var(--cyan);
-  border-radius: 50%;
-  box-shadow: 0 0 20px var(--cyan);
-}
-
-.orbit::before { top: 10%; left: 15%; }
-.orbit::after { bottom: 8%; right: 15%; background: var(--pink); }
-
-.orbit.two {
-  inset: 30px;
-  border-color: rgba(255,60,172,.25);
-  animation-direction: reverse;
-  animation-duration: 18s;
-}
-
-.toilet {
-  position: relative;
-  width: 180px;
-  height: 210px;
-  animation: float 4s ease-in-out infinite;
-}
-
-.toilet-tank {
-  position: absolute;
-  width: 85px;
-  height: 80px;
-  top: 0;
-  left: 47px;
-  background: linear-gradient(120deg,#eeeef5,#9293aa);
-  border: 5px solid #fff;
-  border-radius: 15px 15px 5px 5px;
-  box-shadow: inset -10px -8px 0 rgba(0,0,0,.12);
-}
-
-.toilet-tank::after {
-  content: "";
-  position: absolute;
-  top: 25px;
-  left: 25px;
-  width: 22px;
-  height: 7px;
-  background: #555;
-  border-radius: 10px;
-}
-
-.toilet-bowl {
-  position: absolute;
-  bottom: 10px;
-  left: 12px;
-  width: 156px;
-  height: 115px;
-  background: linear-gradient(130deg,#fff,#a4a4b9);
-  border: 6px solid #eeeef5;
-  border-radius: 35px 35px 55px 55px;
-  box-shadow: inset -14px -10px 0 rgba(0,0,0,.13), 0 20px 35px rgba(0,0,0,.3);
-}
-
-.toilet-bowl::before {
-  content: "";
-  position: absolute;
-  top: -13px;
-  left: -9px;
-  width: 160px;
-  height: 34px;
-  background: #dddde9;
-  border: 5px solid white;
-  border-radius: 50%;
-}
-
-.toilet-face {
-  position: absolute;
-  z-index: 4;
-  top: 54px;
-  left: 42px;
-  width: 95px;
-  height: 90px;
-  background: #e7b69a;
-  border-radius: 48% 48% 45% 45%;
-  box-shadow: inset -9px -8px 0 rgba(0,0,0,.1);
-}
-
-.eye {
-  position: absolute;
-  top: 31px;
-  width: 13px;
-  height: 17px;
-  background: #19121a;
-  border-radius: 50%;
-}
-
-.eye.left { left: 23px; }
-.eye.right { right: 23px; }
-
-.mouth {
-  position: absolute;
-  width: 34px;
-  height: 17px;
-  bottom: 17px;
-  left: 31px;
-  background: #381321;
-  border-radius: 5px 5px 50% 50%;
-}
-
-.floating {
-  position: absolute;
-  font-size: 34px;
-  animation: float 4s ease-in-out infinite;
-}
-
-.f1 { top: 5%; right: 5%; }
-.f2 { bottom: 12%; left: 0; animation-delay: -2s; }
-.f3 { top: 45%; right: -5%; animation-delay: -1s; }
-
-.scroll-hint {
-  position: absolute;
-  bottom: 30px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 3px;
-  color: var(--muted);
-  animation: bob 2s infinite;
-}
-
-.marquee {
-  background: var(--pink);
-  color: #09090f;
-  padding: 17px 0;
-  overflow: hidden;
-  transform: rotate(-1deg) scale(1.02);
-  position: relative;
-  z-index: 3;
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 25s linear infinite;
-}
-
-.marquee span {
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: 17px;
-  padding: 0 25px;
-  white-space: nowrap;
-}
-
-.section {
-  padding: 115px 8%;
-}
-
-.section-label {
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--cyan);
-  letter-spacing: 3px;
-  margin-bottom: 20px;
-}
-
-.section-heading {
-  font-family: var(--display);
-  font-size: clamp(38px, 6vw, 70px);
-  line-height: 1;
-  letter-spacing: -3px;
-  max-width: 750px;
-}
-
-.section-description {
-  color: var(--muted);
-  max-width: 550px;
-  line-height: 1.8;
-  margin-top: 20px;
-  font-size: 14px;
-}
-
-.lore {
-  background: #0c0c14;
-}
-
-.faction-grid {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 14px;
-  margin-top: 65px;
-}
-
-.faction {
-  min-height: 360px;
-  position: relative;
-  padding: 27px 22px;
-  overflow: hidden;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  transition: transform .3s, border-color .3s;
-}
-
-.faction:hover {
-  transform: translateY(-12px) rotate(-1deg);
-  border-color: var(--accent);
-}
-
-.faction::before {
-  content: "";
-  position: absolute;
-  width: 180px;
-  height: 180px;
-  background: var(--accent);
-  opacity: .08;
-  filter: blur(50px);
-  right: -70px;
-  top: -50px;
-}
-
-.faction-number {
-  font-family: var(--mono);
-  color: var(--muted);
-  font-size: 10px;
-}
-
-.faction-icon {
-  font-size: 65px;
-  margin: 35px 0 25px;
-  display: block;
-  filter: drop-shadow(0 0 15px var(--accent));
-  transition: transform .3s;
-}
-
-.faction:hover .faction-icon { transform: scale(1.2) rotate(8deg); }
-
-.faction h3 {
-  font-family: var(--display);
-  font-size: 21px;
-  margin-bottom: 12px;
-}
-
-.faction p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.7;
-  min-height: 60px;
-}
-
-.faction-stat {
-  border-top: 1px solid var(--border);
-  margin-top: 20px;
-  padding-top: 15px;
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--accent);
-}
-
-.stats-section {
-  background: #11111b;
-  overflow: hidden;
-}
-
-.stats-section::after {
-  content: "SYSTEM FAILURE";
-  position: absolute;
-  font-family: var(--display);
-  font-size: 15vw;
-  font-weight: 800;
-  color: rgba(255,255,255,.018);
-  white-space: nowrap;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%,-50%) rotate(-12deg);
-  pointer-events: none;
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 15px;
-  margin-top: 55px;
-  position: relative;
-  z-index: 2;
-}
-
-.stat-card {
-  background: rgba(255,255,255,.025);
-  border: 1px solid var(--border);
-  padding: 30px;
-  position: relative;
-  overflow: hidden;
-}
-
-.stat-card::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: var(--width);
-  height: 2px;
-  background: var(--accent);
-  box-shadow: 0 0 15px var(--accent);
-}
-
-.stat-top {
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 9px;
-}
-
-.stat-icon { font-size: 22px; }
-
-.stat-number {
-  font-family: var(--display);
-  font-size: clamp(28px,4vw,47px);
-  font-weight: 800;
-  margin: 23px 0 7px;
-  color: var(--accent);
-  letter-spacing: -2px;
-}
-
-.stat-name {
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.progress {
-  height: 4px;
-  background: rgba(255,255,255,.08);
-  margin-top: 22px;
-  overflow: hidden;
-}
-
-.progress span {
-  display: block;
-  height: 100%;
-  width: 0;
-  background: var(--accent);
-  box-shadow: 0 0 12px var(--accent);
-  transition: width 1.5s cubic-bezier(.2,.8,.2,1);
-}
-
-.academy {
-  background: #09090f;
-}
-
-.academy-grid {
-  margin-top: 55px;
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 15px;
-}
-
-.course {
-  padding: 26px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  transition: .3s;
-}
-
-.course:hover {
-  border-color: var(--purple);
-  transform: translateY(-7px);
-}
-
-.course-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 28px;
-}
-
-.course-emoji { font-size: 35px; }
-
-.level {
-  font-family: var(--mono);
-  font-size: 9px;
-  padding: 6px 9px;
-  color: var(--cyan);
-  background: rgba(0,245,212,.08);
-}
-
-.course h3 {
-  font-family: var(--display);
-  font-size: 18px;
-  margin-bottom: 10px;
-}
-
-.course p {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.7;
-  min-height: 55px;
-}
-
-.course-footer {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 25px;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 9px;
-}
-
-.course-progress {
-  height: 3px;
-  background: rgba(255,255,255,.08);
-  margin-top: 14px;
-}
-
-.course-progress span {
-  display: block;
-  height: 100%;
-  background: linear-gradient(90deg,var(--purple),var(--pink));
-}
-
-.generator {
-  background: #14101c;
-  overflow: hidden;
-}
-
-.generator::before {
-  content: "";
-  position: absolute;
-  width: 500px;
-  height: 500px;
-  right: -150px;
-  top: -100px;
-  background: radial-gradient(circle,rgba(168,85,247,.13),transparent 70%);
-}
-
-.generator-box {
-  position: relative;
-  z-index: 2;
-  margin-top: 45px;
-  padding: 55px;
-  background: linear-gradient(135deg,#1d1730,#11111b);
-  border: 1px solid rgba(168,85,247,.3);
-  text-align: center;
-  box-shadow: 0 25px 80px rgba(0,0,0,.2);
-}
-
-.generator-tag {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 3px;
-  color: var(--purple);
-}
-
-.phrase {
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: clamp(28px,5vw,52px);
-  letter-spacing: -2px;
-  margin: 35px auto;
-  max-width: 750px;
-  min-height: 125px;
-  display: grid;
-  place-items: center;
-  line-height: 1.2;
-}
-
-.phrase.animate { animation: phraseIn .35s ease; }
-
-.generator-actions {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.generator-counter {
-  font-family: var(--mono);
-  font-size: 9px;
-  color: var(--muted);
-  margin-top: 28px;
-}
-
-.ohio {
-  background:
-    radial-gradient(ellipse at 70% 50%,rgba(168,85,247,.19),transparent 55%),
-    radial-gradient(ellipse at 15% 80%,rgba(57,255,136,.09),transparent 45%),
-    #080810;
-  overflow: hidden;
-}
-
-.ohio-content {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 60px;
-}
-
-.ohio-art {
-  position: relative;
-  min-height: 400px;
-  display: grid;
-  place-items: center;
-}
-
-.portal {
-  width: 260px;
-  height: 340px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse,#39ff8850,#a855f750 45%,transparent 70%);
-  border: 3px solid var(--purple);
-  box-shadow: 0 0 45px var(--purple), inset 0 0 45px var(--green);
-  animation: portalPulse 3s infinite alternate;
-  transform: perspective(500px) rotateY(-15deg);
-  position: relative;
-}
-
-.portal::before {
-  content: "OHIO";
-  position: absolute;
-  top: 45%;
-  width: 100%;
-  text-align: center;
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: 40px;
-  color: white;
-  text-shadow: 0 0 20px var(--green);
-  animation: glitch 2s infinite;
-}
-
-.warning {
-  position: absolute;
-  background: var(--yellow);
-  color: black;
-  font-family: var(--mono);
-  font-size: 9px;
-  font-weight: 700;
-  padding: 10px;
-  transform: rotate(-8deg);
-}
-
-.warning.one { top: 10%; left: 0; }
-.warning.two { bottom: 13%; right: 0; transform: rotate(7deg); }
-
-.ohio-copy h2 {
-  font-family: var(--display);
-  font-size: clamp(40px,6vw,70px);
-  line-height: .95;
-  letter-spacing: -4px;
-  margin-bottom: 25px;
-}
-
-.ohio-copy p {
-  color: var(--muted);
-  line-height: 1.8;
-  font-size: 14px;
-  margin-bottom: 30px;
-}
-
-.ohio-terminal {
-  padding: 18px;
-  background: #050508;
-  border: 1px solid rgba(57,255,136,.25);
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--green);
-  line-height: 2;
-  margin-bottom: 25px;
-}
-
-.verdict {
-  background: linear-gradient(135deg,#180e23,#09090f 60%);
-  text-align: center;
-  padding: 130px 8%;
-  overflow: hidden;
-}
-
-.verdict h2 {
-  font-family: var(--display);
-  font-size: clamp(50px,9vw,110px);
-  line-height: .95;
-  letter-spacing: -6px;
-  margin: 25px auto;
-  max-width: 1000px;
-}
-
-.verdict-emoji {
-  font-size: 95px;
-  display: block;
-  margin: 35px 0;
-  animation: float 3s infinite;
-}
-
-.verdict p {
-  color: var(--muted);
-  margin-bottom: 35px;
-}
-
-footer {
-  padding: 45px 8%;
-  background: #06060b;
-  border-top: 1px solid var(--border);
-}
-
-.footer-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-footer p {
-  font-family: var(--mono);
-  font-size: 9px;
-  color: var(--muted);
-  line-height: 2;
-}
-
-footer strong { color: var(--pink); }
-
-.toast-container {
-  position: fixed;
-  bottom: 25px;
-  right: 25px;
-  z-index: 1000;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  pointer-events: none;
-}
-
-.toast {
-  background: #171722;
-  border: 1px solid rgba(255,60,172,.5);
-  border-left: 4px solid var(--pink);
-  padding: 15px 20px;
-  width: min(310px,85vw);
-  font-family: var(--mono);
-  font-size: 10px;
-  box-shadow: 0 10px 30px rgba(0,0,0,.3);
-  animation: toastIn .3s ease;
-}
-
-.toast strong {
-  display: block;
-  color: var(--pink);
-  margin-bottom: 5px;
-}
-
-.toast.out { animation: toastOut .3s forwards; }
-
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity .7s ease, transform .7s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.glitch {
-  position: relative;
-  animation: glitch 4s infinite;
-}
-
-.secret {
-  cursor: pointer;
-  transition: color .2s;
-}
-
-.secret:hover { color: var(--pink); }
-
-#event-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(5,5,10,.94);
-  z-index: 2000;
-  display: none;
-  place-items: center;
-  text-align: center;
-  padding: 25px;
-  backdrop-filter: blur(12px);
-}
-
-#event-overlay.active { display: grid; animation: fadeIn .3s; }
-
-.event-content h2 {
-  font-family: var(--display);
-  font-size: clamp(40px,8vw,95px);
-  color: var(--pink);
-  text-shadow: 4px 4px var(--cyan);
-  margin: 20px 0;
-}
-
-.event-content p {
-  color: white;
-  font-family: var(--mono);
-  font-size: 12px;
-  margin-bottom: 30px;
-}
-
-.event-emoji {
-  font-size: 80px;
-  animation: spin .8s infinite linear;
-  display: inline-block;
-}
-
-#confetti {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1500;
-}
-
-@keyframes blink { 50% { opacity: .2; } }
-@keyframes pulse { to { transform: scale(1.2); opacity: .5; } }
-@keyframes spin { to { transform: rotate(360deg); } }
-@keyframes float { 50% { transform: translateY(-17px) rotate(3deg); } }
-@keyframes bob { 50% { transform: translate(-50%,8px); } }
-@keyframes gradient { to { background-position: 100% 50%; } }
-@keyframes marquee { to { transform: translateX(-50%); } }
-@keyframes portalPulse { to { transform: perspective(500px) rotateY(15deg) scale(1.05); filter: hue-rotate(70deg); } }
-@keyframes glitch {
-  0%,90%,100% { transform: translate(0); }
-  92% { transform: translate(-3px,2px); }
-  94% { transform: translate(3px,-2px); }
-  96% { transform: translate(-2px,-1px); }
-}
-@keyframes phraseIn {
-  from { opacity: 0; transform: translateY(12px) scale(.96); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-@keyframes toastIn {
-  from { opacity: 0; transform: translateX(30px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-@keyframes toastOut {
-  to { opacity: 0; transform: translateX(30px); }
-}
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-@media (max-width: 1000px) {
-  .hero-art { right: 2%; width: 32vw; opacity: .65; }
-  .hero-content { max-width: 650px; }
-  .faction-grid { grid-template-columns: repeat(2,1fr); }
-  .ohio-content { gap: 25px; }
-}
-
-@media (max-width: 700px) {
-  body, button { cursor: auto; }
-  #cursor, #cursor-ring { display: none; }
-
-  nav { height: 65px; padding: 0 5%; }
-  .menu-btn { display: block; }
-  .nav-status { display: none; }
-
-  .nav-links {
-    position: absolute;
-    top: 65px;
-    left: 0;
-    right: 0;
-    background: #11111b;
-    border-bottom: 1px solid var(--border);
-    display: none;
-    flex-direction: column;
-    padding: 25px;
-    gap: 25px;
-    align-items: flex-start;
-  }
-
-  .nav-links.open { display: flex; }
-
-  .hero {
-    min-height: 900px;
-    align-items: flex-start;
-    padding: 130px 7% 80px;
-  }
-
-  .hero h1 {
-    font-size: clamp(56px,13vw,85px);
-    letter-spacing: -4px;
-  }
-
-  .hero-art {
-    width: 230px;
-    top: auto;
-    bottom: 60px;
-    right: 50%;
-    transform: translateX(50%);
-    opacity: .9;
-  }
-
-  .hero-meta { margin-top: 35px; gap: 18px; }
-  .section { padding: 85px 6%; }
-  .faction-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .faction { padding: 18px 15px; min-height: 330px; }
-  .faction h3 { font-size: 17px; }
-  .faction-icon { font-size: 45px; }
-  .stats-grid { grid-template-columns: 1fr 1fr; }
-  .stat-card { padding: 20px 15px; }
-  .academy-grid { grid-template-columns: 1fr 1fr; }
-  .generator-box { padding: 35px 15px; }
-  .ohio-content { grid-template-columns: 1fr; }
-  .ohio-art { min-height: 350px; }
-  .verdict { padding: 100px 6%; }
-  .verdict h2 { letter-spacing: -3px; }
-}
-
-@media (max-width: 420px) {
-  .hero { min-height: 850px; }
-  .hero h1 { font-size: 56px; }
-  .hero-art { width: 205px; }
-  .faction-grid, .stats-grid, .academy-grid { grid-template-columns: 1fr; }
-  .faction { min-height: 300px; }
-  .stat-card { padding: 24px; }
-  .section-heading { letter-spacing: -2px; }
-  .hero-meta { gap: 14px; }
-  .hero-meta strong { font-size: 10px; }
-  .btn { padding: 14px 17px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Welcome to the Brainrot Zone. Skibidi rizz overload. Only in Ohio. Absolute cinema.">
+  <meta name="theme-color" content="#07060d">
+  <title>BRAINROT ZONE 💀 SKIBIDI RIZZ OVERLOAD</title>
+  <style>
+    /* =========================================================
+       1. DESIGN TOKENS
+       ========================================================= */
+    :root {
+      --bg: #07060d;
+      --bg-2: #100c1c;
+      --bg-3: #18122a;
+      --ink: #f6f1ff;
+      --muted: #c9bddf;
+      --line: rgba(255, 255, 255, 0.12);
+      --hot: #ff2bd6;
+      --cyan: #00f0ff;
+      --lime: #b8ff3c;
+      --gold: #ffd84a;
+      --ohio: #8b3dff;
+      --toxic: #39ff14;
+      --danger: #ff3b5c;
+      --toilet: #7dffb3;
+      --cam: #4de2ff;
+      --speak: #ff5a3c;
+      --tv: #c084fc;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      --radius: 22px;
+      --nav-h: 76px;
+      --font-display: "Arial Black", "Impact", "Haettenschweiler", "Franklin Gothic Bold", sans-serif;
+      --font-body: "Trebuchet MS", "Segoe UI", "Gill Sans", sans-serif;
+      --font-mono: "Consolas", "Lucida Console", "Courier New", monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --glow-hot: 0 0 24px rgba(255, 43, 214, 0.55);
+      --glow-cyan: 0 0 24px rgba(0, 240, 255, 0.5);
+    }
+
+    /* =========================================================
+       2. RESET & BASE
+       ========================================================= */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      line-height: 1.55;
+      overflow-x: clip;
+      cursor: auto;
+    }
+
+    body.sigma-mode {
+      --hot: #ffd84a;
+      --cyan: #fff4b0;
+    }
+
+    img,
+    svg {
+      max-width: 100%;
+      display: block;
+    }
+
+    button,
+    a {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      background: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 12px;
+      top: -48px;
+      z-index: 10000;
+      padding: 10px 14px;
+      background: var(--gold);
+      color: #111;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* =========================================================
+       3. LAYOUT UTILITIES
+       ========================================================= */
+    .wrap {
+      width: min(1180px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    .section {
+      position: relative;
+      padding: 96px 0;
+      isolation: isolate;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 6vw, 4.6rem);
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+
+    .lede {
+      max-width: 62ch;
+      margin: 0 0 36px;
+      color: var(--muted);
+      font-size: 1.12rem;
+    }
+
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+
+    .js .reveal.is-in {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* =========================================================
+       4. BACKGROUND LAYERS
+       ========================================================= */
+    .bg-grid,
+    .bg-noise,
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-grid {
+      background-image:
+        linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 43, 214, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at 50% 20%, #000 20%, transparent 80%);
+      animation: gridDrift 28s linear infinite;
+    }
+
+    .bg-noise {
+      opacity: 0.08;
+      background-image: repeating-radial-gradient(circle at 20% 20%, #fff 0 1px, transparent 1px 3px);
+      mix-blend-mode: overlay;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+      opacity: 0.45;
+      animation: orbFloat 16s ease-in-out infinite;
+    }
+
+    .orb-a { width: 280px; height: 280px; left: -60px; top: 8%; background: var(--hot); }
+    .orb-b { width: 340px; height: 340px; right: -80px; top: 30%; background: var(--ohio); animation-delay: -6s; }
+    .orb-c { width: 240px; height: 240px; left: 40%; bottom: 4%; background: var(--cyan); animation-delay: -11s; }
+
+    main,
+    header,
+    footer,
+    .ticker {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* =========================================================
+       5. NAVIGATION
+       ========================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--nav-h);
+      backdrop-filter: blur(16px);
+      background: rgba(7, 6, 13, 0.78);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      min-height: 44px;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      flex: none;
+    }
+
+    .logo-text {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .logo-text span {
+      display: block;
+      color: var(--hot);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 12px;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn,
+    .menu-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .menu-btn {
+      display: none;
+      padding: 0 12px;
+      font-weight: 800;
+    }
+
+    /* =========================================================
+       6. TICKER
+       ========================================================= */
+    .ticker {
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(90deg, #1a0820, #08141a);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--lime);
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker 28s linear infinite;
+    }
+
+    .ticker-track span {
+      padding: 10px 28px;
+      white-space: nowrap;
+    }
+
+    /* =========================================================
+       7. BUTTONS
+       ========================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 2px solid transparent;
+      transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--hot), #ff7a18);
+      color: #14010f;
+      box-shadow: var(--glow-hot);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--cyan);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .btn-lime {
+      background: var(--lime);
+      color: #102000;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--line);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* =========================================================
+       8. HERO
+       ========================================================= */
+    .hero {
+      min-height: calc(100vh - var(--nav-h) - 38px);
+      display: grid;
+      align-items: center;
+      padding: 48px 0 72px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 8vw, 6.4rem);
+      line-height: 0.86;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+    }
+
+    .glitch {
+      position: relative;
+      display: inline-block;
+    }
+
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .glitch::before {
+      color: var(--cyan);
+      transform: translate(-2px, 0);
+      clip-path: inset(0 0 60% 0);
+      animation: glitchA 2.8s infinite linear;
+    }
+
+    .glitch::after {
+      color: var(--hot);
+      transform: translate(2px, 0);
+      clip-path: inset(55% 0 0 0);
+      animation: glitchB 2.2s infinite linear;
+    }
+
+    .hero-sub {
+      margin: 18px 0 10px;
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 3vw, 2.1rem);
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .hero-copy {
+      max-width: 48ch;
+      color: var(--muted);
+      margin: 0 0 24px;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.35);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+    }
+
+    .pill strong {
+      color: var(--danger);
+    }
+
+    .hero-art {
+      position: relative;
+      min-height: 420px;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-ring {
+      position: absolute;
+      width: min(420px, 90%);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 2px dashed rgba(0, 240, 255, 0.35);
+      animation: spin 18s linear infinite;
+    }
+
+    .hero-ring:nth-child(2) {
+      width: min(340px, 74%);
+      border-color: rgba(255, 43, 214, 0.4);
+      animation-direction: reverse;
+      animation-duration: 12s;
+    }
+
+    .hero-character {
+      position: relative;
+      width: min(340px, 86%);
+      animation: bob 3.4s ease-in-out infinite;
+      filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.45));
+    }
+
+    .float-tag {
+      position: absolute;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(8, 6, 16, 0.8);
+      border: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      animation: bob 4s ease-in-out infinite;
+    }
+
+    .tag-1 { top: 8%; left: 0; }
+    .tag-2 { top: 18%; right: 0; animation-delay: -1s; }
+    .tag-3 { bottom: 12%; left: 6%; animation-delay: -2s; }
+
+    .scroll-cue {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-top: 28px;
+      color: var(--muted);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+    }
+
+    .scroll-cue i {
+      width: 18px;
+      height: 28px;
+      border: 2px solid var(--cyan);
+      border-radius: 12px;
+      position: relative;
+    }
+
+    .scroll-cue i::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 6px;
+      width: 4px;
+      height: 6px;
+      margin-left: -2px;
+      border-radius: 4px;
+      background: var(--cyan);
+      animation: drip 1.4s infinite;
+    }
+
+    /* =========================================================
+       9. LORE / FACTIONS
+       ========================================================= */
+    .faction {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 22px;
+      padding: 22px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+      transition: transform 0.35s var(--ease), border-color 0.35s, box-shadow 0.35s;
+    }
+
+    .faction:hover,
+    .faction:focus-within {
+      transform: translateY(-6px) rotate(-0.3deg);
+    }
+
+    .faction-skibidi { box-shadow: inset 6px 0 0 var(--toilet); }
+    .faction-camera { box-shadow: inset 6px 0 0 var(--cam); }
+    .faction-speaker { box-shadow: inset 6px 0 0 var(--speak); }
+    .faction-tv { box-shadow: inset 6px 0 0 var(--tv); }
+
+    .faction:hover.faction-skibidi { border-color: var(--toilet); }
+    .faction:hover.faction-camera { border-color: var(--cam); }
+    .faction:hover.faction-speaker { border-color: var(--speak); }
+    .faction:hover.faction-tv { border-color: var(--tv); }
+
+    .faction-art {
+      min-height: 220px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.08), transparent 60%);
+    }
+
+    .faction h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      text-transform: uppercase;
+    }
+
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .stat-chip {
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.35);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    /* =========================================================
+       10. STATS MONITOR
+       ========================================================= */
+    .monitor {
+      padding: 24px;
+      border-radius: 18px;
+      background:
+        linear-gradient(180deg, rgba(20, 40, 24, 0.9), rgba(6, 12, 10, 0.95));
+      border: 1px solid rgba(57, 255, 20, 0.28);
+      box-shadow: inset 0 0 40px rgba(57, 255, 20, 0.08), var(--shadow);
+      font-family: var(--font-mono);
+    }
+
+    .monitor-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      color: var(--toxic);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .stat-card {
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(57, 255, 20, 0.18);
+    }
+
+    .stat-card h3 {
+      margin: 0 0 8px;
+      font-size: 0.78rem;
+      color: #9dffb0;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      color: var(--lime);
+      line-height: 1;
+    }
+
+    .bar {
+      margin-top: 12px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .bar > span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--toxic), var(--gold));
+      transition: width 1.4s var(--ease);
+    }
+
+    .stat-label {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--danger);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+    }
+
+    /* =========================================================
+       11. ACADEMY
+       ========================================================= */
+    .academy {
+      background:
+        linear-gradient(180deg, transparent, rgba(255, 216, 74, 0.05)),
+        repeating-linear-gradient(-45deg, transparent 0 18px, rgba(255, 216, 74, 0.03) 18px 19px);
+    }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .skill {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(16, 12, 8, 0.72);
+      border: 1px solid rgba(255, 216, 74, 0.2);
+      transition: transform 0.3s var(--ease), box-shadow 0.3s;
+    }
+
+    .skill:hover {
+      transform: translateY(-8px) rotate(0.4deg);
+      box-shadow: 0 16px 40px rgba(255, 216, 74, 0.12);
+    }
+
+    .skill-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--gold);
+    }
+
+    .skill h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      text-transform: uppercase;
+    }
+
+    .skill p {
+      margin: 0 0 12px;
+      color: var(--muted);
+    }
+
+    .diff {
+      color: var(--hot);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    /* =========================================================
+       12. GENERATOR
+       ========================================================= */
+    .arcade {
+      padding: 28px;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(255, 43, 214, 0.25), transparent 40%),
+        linear-gradient(180deg, #1a0b2a, #0b0714);
+      border: 2px solid rgba(255, 43, 214, 0.4);
+      box-shadow: var(--glow-hot), var(--shadow);
+    }
+
+    .phrase-box {
+      min-height: 160px;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      margin: 18px 0;
+      border-radius: 18px;
+      background: #07040d;
+      border: 1px dashed rgba(0, 240, 255, 0.4);
+      text-align: center;
+    }
+
+    .phrase {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3.4vw, 2.4rem);
+      line-height: 1.15;
+      text-transform: lowercase;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+
+    .phrase.is-swap {
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+    }
+
+    .phrase.rare {
+      color: var(--gold);
+      text-shadow: 0 0 18px rgba(255, 216, 74, 0.7);
+      animation: rarePulse 0.8s ease;
+    }
+
+    .copy-status {
+      min-height: 1.4em;
+      color: var(--lime);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    /* =========================================================
+       13. OHIO DIMENSION
+       ========================================================= */
+    .ohio {
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(139, 61, 255, 0.35), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(57, 255, 20, 0.18), transparent 35%),
+        #090414;
+    }
+
+    .ohio-stage {
+      position: relative;
+      padding: 28px;
+      border-radius: 28px;
+      border: 1px solid rgba(139, 61, 255, 0.45);
+      background: rgba(8, 4, 18, 0.7);
+      transform: perspective(900px) rotateX(4deg);
+    }
+
+    .warn {
+      display: inline-block;
+      margin: 0 8px 8px 0;
+      padding: 8px 10px;
+      background: repeating-linear-gradient(-45deg, #111 0 10px, #d6ff3c 10px 20px);
+      color: #111;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      animation: bob 3s ease-in-out infinite;
+    }
+
+    .ohio-msgs {
+      display: grid;
+      gap: 10px;
+      margin: 18px 0 24px;
+    }
+
+    .ohio-msgs p {
+      margin: 0;
+      padding: 12px 14px;
+      border-left: 4px solid var(--toxic);
+      background: rgba(57, 255, 20, 0.06);
+      font-family: var(--font-mono);
+    }
+
+    .ohio.is-open .ohio-stage {
+      animation: ohioShake 0.6s linear 2;
+      box-shadow: 0 0 80px rgba(139, 61, 255, 0.45);
+    }
+
+    /* =========================================================
+       14. FINALE
+       ========================================================= */
+    .finale {
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 43, 214, 0.2), transparent 40%),
+        #05040a;
+    }
+
+    .finale-art {
+      width: min(240px, 70%);
+      margin: 0 auto 18px;
+      animation: bob 3s ease-in-out infinite;
+    }
+
+    .fate-result {
+      display: none;
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid var(--hot);
+      background: rgba(255, 43, 214, 0.08);
+    }
+
+    .fate-result.is-on {
+      display: block;
+      animation: rarePulse 0.7s ease;
+    }
+
+    .fate-result strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+       15. ACTION STRIP / SECRETS / FOOTER
+       ========================================================= */
+    .chaos-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .secret {
+      opacity: 0.35;
+      font-size: 0.8rem;
+      cursor: help;
+    }
+
+    .secret:hover,
+    .secret:focus-visible {
+      opacity: 1;
+    }
+
+    .site-footer {
+      padding: 36px 0 48px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* =========================================================
+       16. OVERLAYS, TOASTS, CURSOR
+       ========================================================= */
+    .toast-stack {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 80;
+      display: grid;
+      gap: 8px;
+      width: min(340px, calc(100% - 32px));
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(10, 8, 18, 0.94);
+      border: 1px solid var(--hot);
+      box-shadow: var(--shadow);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      animation: toastIn 0.35s var(--ease);
+    }
+
+    .phrase-box:focus-within,
+    .phrase:focus {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .float-emoji {
+      position: fixed;
+      z-index: 5;
+      pointer-events: none;
+      font-size: 1.4rem;
+      animation: emojiUp 4.5s linear forwards;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      place-items: center;
+      padding: 24px;
+      background: rgba(4, 2, 10, 0.88);
+      text-align: center;
+    }
+
+    .overlay.is-on {
+      display: grid;
+    }
+
+    .overlay-card {
+      width: min(640px, 100%);
+      padding: 28px;
+      border-radius: 24px;
+      background: #12081c;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 60px rgba(255, 216, 74, 0.25);
+    }
+
+    .overlay h2 {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      text-transform: uppercase;
+    }
+
+    .portal-fx {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      display: none;
+      background:
+        radial-gradient(circle, transparent 0 10%, rgba(139, 61, 255, 0.4) 40%, #05010c 75%);
+      animation: portalSpin 1.2s linear;
+    }
+
+    .portal-fx.is-on {
+      display: block;
+    }
+
+    .cursor-dot,
+    .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 100;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      display: none;
+    }
+
+    .cursor-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--gold);
+    }
+
+    .cursor-ring {
+      width: 34px;
+      height: 34px;
+      border: 2px solid var(--cyan);
+      transition: width 0.15s, height 0.15s, border-color 0.15s;
+    }
+
+    body.has-cursor .cursor-dot,
+    body.has-cursor .cursor-ring {
+      display: block;
+    }
+
+    body.has-cursor,
+    body.has-cursor a,
+    body.has-cursor button {
+      cursor: none;
+    }
+
+    .cooked .hero-character,
+    .cooked .section-title {
+      filter: hue-rotate(40deg) saturate(1.4);
+    }
+
+    /* =========================================================
+       17. ANIMATIONS
+       ========================================================= */
+    @keyframes gridDrift {
+      from { background-position: 0 0; }
+      to { background-position: 48px 48px; }
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(30px, -24px); }
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes drip {
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(10px); }
+    }
+
+    @keyframes glitchA {
+      0%, 90%, 100% { transform: translate(0); }
+      92% { transform: translate(-3px, 1px); }
+      94% { transform: translate(3px, -1px); }
+    }
+
+    @keyframes glitchB {
+      0%, 88%, 100% { transform: translate(0); }
+      91% { transform: translate(3px, 1px); }
+      95% { transform: translate(-2px, -1px); }
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes emojiUp {
+      from { transform: translateY(0) rotate(0); opacity: 1; }
+      to { transform: translateY(-80vh) rotate(25deg); opacity: 0; }
+    }
+
+    @keyframes rarePulse {
+      0% { transform: scale(0.96); }
+      50% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes ohioShake {
+      0%, 100% { transform: perspective(900px) rotateX(4deg); }
+      25% { transform: perspective(900px) rotateX(4deg) translateX(-8px); }
+      75% { transform: perspective(900px) rotateX(4deg) translateX(8px); }
+    }
+
+    @keyframes portalSpin {
+      from { filter: hue-rotate(0) saturate(1); opacity: 0.2; }
+      to { filter: hue-rotate(180deg) saturate(2); opacity: 1; }
+    }
+
+    /* =========================================================
+       18. RESPONSIVE
+       ========================================================= */
+    @media (max-width: 1100px) {
+      .menu-btn { display: inline-flex; align-items: center; }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: var(--nav-h);
+        left: 0;
+        right: 0;
+        padding: 12px;
+        background: rgba(7, 6, 13, 0.96);
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-links.is-open { display: flex; }
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .faction,
+      .stat-grid,
+      .skill-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-grid,
+      .faction {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-art {
+        min-height: 320px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      :root { --nav-h: 68px; }
+
+      .float-tag { display: none; }
+
+      .stat-grid,
+      .skill-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section { padding: 72px 0; }
+
+      .ohio-stage { transform: none; }
+
+      .btn { width: 100%; }
+      .btn-row .btn { width: auto; flex: 1 1 180px; }
+    }
+
+    @media (max-width: 375px) {
+      .wrap { width: calc(100% - 20px); }
+      .hero h1 { font-size: 2.4rem; }
+      .logo-text { font-size: 0.8rem; }
+    }
+
+    /* =========================================================
+       19. REDUCED MOTION
+       ========================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .js .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
 </head>
-
 <body>
+  <a class="skip-link" href="#main">Skip to the brainrot</a>
 
-<div class="noise"></div>
-<div id="cursor"></div>
-<div id="cursor-ring"></div>
-<canvas id="confetti"></canvas>
-
-<nav>
-  <div class="logo" id="secret-logo">SKIBIDI<span>.EXE</span> 💀</div>
-
-  <div class="nav-links" id="nav-links">
-    <a href="#lore">THE LORE</a>
-    <a href="#stats">STATISTICS</a>
-    <a href="#academy">RIZZ ACADEMY</a>
-    <a href="#generator">GENERATOR</a>
-    <a href="#ohio">OHIO</a>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-noise" aria-hidden="true"></div>
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
   </div>
 
-  <div class="nav-status">
-    <span class="dot"></span>
-    REALITY STATUS: UNSTABLE
-  </div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
 
-  <button class="menu-btn" id="menu-btn" aria-label="Toggle navigation">☰</button>
-</nav>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="logo" href="#hero" id="logo" aria-label="Brainrot Zone home. Click repeatedly for a secret.">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="18" y="6" width="28" height="12" rx="3" fill="#7dffb3"/>
+          <path d="M14 22h36c0 16-8 28-18 28S14 38 14 22z" fill="#d9fff0" stroke="#00f0ff" stroke-width="2"/>
+          <circle cx="26" cy="32" r="3" fill="#14010f"/>
+          <circle cx="38" cy="32" r="3" fill="#14010f"/>
+          <path d="M26 40c4 4 8 4 12 0" fill="none" stroke="#ff2bd6" stroke-width="2"/>
+        </svg>
+        <span class="logo-text">SKIBIDI.EXE<span>OHIO BUILD</span></span>
+      </a>
 
-<main>
+      <nav aria-label="Primary">
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">MENU 💀</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#lore">The Lore</a></li>
+          <li><a href="#academy">Rizz Academy</a></li>
+          <li><a href="#stats">Ohio Statistics</a></li>
+          <li><a href="#generator">Brainrot Generator</a></li>
+          <li><a href="#finale">Escape Reality</a></li>
+        </ul>
+      </nav>
 
-<section class="hero grid-bg" id="home">
-  <div class="hero-content">
-    <div class="eyebrow">
-      <span class="dot"></span>
-      SYSTEM ONLINE // WELCOME TO OHIO
+      <div class="nav-tools">
+        <button class="icon-btn" id="audioBtn" type="button" aria-pressed="false" aria-label="Unmute ridiculous sound effects">🔇</button>
+      </div>
     </div>
+  </header>
 
-    <h1>
-      WELCOME<br>
-      TO THE<br>
-      <span class="outline">BRAINROT</span><br>
-      <span class="gradient-text glitch">ZONE.</span>
-    </h1>
-
-    <p class="hero-subtitle">
-      <strong>SKIBIDI RIZZ OVERLOAD 💀</strong><br>
-      Your aura has been permanently confiscated.
-      Reality is optional. Common sense is discontinued.
-      Chat, we're actually so cooked.
-    </p>
-
-    <div class="hero-actions">
-      <a href="#lore" class="btn btn-primary">ENTER THE TOILETVERSE ↗</a>
-      <button class="btn btn-secondary" id="not-ready">I'M NOT READY 💀</button>
-    </div>
-
-    <div class="hero-meta">
-      <div class="meta-item">
-        <small>BRAINROT LEVEL</small>
-        <strong>CRITICAL.exe</strong>
-      </div>
-      <div class="meta-item">
-        <small>OHIO EXPOSURE</small>
-        <strong>99.99%</strong>
-      </div>
-      <div class="meta-item">
-        <small>AURA STATUS</small>
-        <strong>DEPLETED 🗿</strong>
-      </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>ONLY IN OHIO</span><span>FANUM TAX IN EFFECT</span><span>AURA MARKET CRASHING</span><span>NPC DETECTION ENABLED</span><span>LET HIM COOK</span><span>ABSOLUTE CINEMA</span><span>NO CAP FR FR</span><span>TOUCH GRASS PATCH OFFLINE</span>
+      <span>ONLY IN OHIO</span><span>FANUM TAX IN EFFECT</span><span>AURA MARKET CRASHING</span><span>NPC DETECTION ENABLED</span><span>LET HIM COOK</span><span>ABSOLUTE CINEMA</span><span>NO CAP FR FR</span><span>TOUCH GRASS PATCH OFFLINE</span>
     </div>
   </div>
 
-  <div class="hero-art">
-    <div class="orbit"></div>
-    <div class="orbit two"></div>
-
-    <div class="toilet">
-      <div class="toilet-tank"></div>
-      <div class="toilet-face">
-        <div class="eye left"></div>
-        <div class="eye right"></div>
-        <div class="mouth"></div>
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero section" id="hero" aria-labelledby="heroTitle">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">📡 live from the toiletverse</p>
+          <h1 id="heroTitle">
+            <span class="glitch" data-text="WELCOME TO THE BRAINROT ZONE">WELCOME TO THE BRAINROT ZONE</span>
+          </h1>
+          <p class="hero-sub">SKIBIDI RIZZ OVERLOAD 💀</p>
+          <p class="hero-copy">Welcome to Ohio. Your aura has been permanently confiscated. Chat, this is not a drill. This is a flush.</p>
+          <div class="status-pills" aria-label="Current brainrot status">
+            <span class="pill">BRAINROT LEVEL: <strong>CRITICAL</strong></span>
+            <span class="pill">OHIO EXPOSURE: <strong>99.99%</strong></span>
+            <span class="pill">AURA STATUS: <strong>DEPLETED</strong></span>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" type="button" data-action="enter">ENTER THE TOILETVERSE</button>
+            <button class="btn btn-secondary" type="button" data-action="not-ready">I'M NOT READY 💀</button>
+          </div>
+          <a class="scroll-cue" href="#lore">SCROLL IF YOU DARE <i aria-hidden="true"></i></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-ring"></div>
+          <div class="hero-ring"></div>
+          <span class="float-tag tag-1">GYATT SCAN: FAILED</span>
+          <span class="float-tag tag-2">MEWING: INTERRUPTED</span>
+          <span class="float-tag tag-3">RIZZ: UNSTABLE</span>
+          <svg class="hero-character" viewBox="0 0 360 420" role="img" aria-label="Original toiletverse mascot">
+            <ellipse cx="180" cy="392" rx="90" ry="14" fill="rgba(0,0,0,0.35)"/>
+            <rect x="118" y="28" width="124" height="46" rx="10" fill="#7dffb3" stroke="#00f0ff" stroke-width="4"/>
+            <rect x="168" y="18" width="24" height="16" rx="4" fill="#ffd84a"/>
+            <path d="M86 92h188c0 92-38 168-94 168S86 184 86 92z" fill="#eafff6" stroke="#ff2bd6" stroke-width="6"/>
+            <ellipse cx="180" cy="96" rx="78" ry="22" fill="#b8fff0"/>
+            <circle cx="180" cy="168" r="62" fill="#ffe0bd" stroke="#14010f" stroke-width="4"/>
+            <rect x="142" y="150" width="28" height="16" rx="4" fill="#111"/>
+            <rect x="190" y="150" width="28" height="16" rx="4" fill="#111"/>
+            <circle cx="156" cy="158" r="4" fill="#00f0ff"/>
+            <circle cx="204" cy="158" r="4" fill="#00f0ff"/>
+            <path d="M154 196c16 16 36 16 52 0" fill="none" stroke="#ff2bd6" stroke-width="5" stroke-linecap="round"/>
+            <path d="M128 128c10-18 28-22 40-10" fill="none" stroke="#14010f" stroke-width="4"/>
+            <path d="M232 128c-10-18-28-22-40-10" fill="none" stroke="#14010f" stroke-width="4"/>
+            <rect x="150" y="268" width="60" height="70" rx="12" fill="#8b3dff"/>
+            <text x="180" y="312" text-anchor="middle" font-size="28">🗿</text>
+          </svg>
+        </div>
       </div>
-      <div class="toilet-bowl"></div>
+    </section>
+
+    <!-- LORE -->
+    <section class="section" id="lore" aria-labelledby="loreTitle">
+      <div class="wrap">
+        <p class="kicker reveal">🚽 faction intel</p>
+        <h2 class="section-title reveal" id="loreTitle">The Lore — Know Your Factions</h2>
+        <p class="lede reveal">Four houses. Zero chill. Pick a side or get mogged by a household appliance. Fr fr.</p>
+
+        <article class="faction faction-skibidi reveal">
+          <div class="faction-art">
+            <svg viewBox="0 0 220 220" width="200" aria-hidden="true">
+              <rect x="70" y="18" width="80" height="28" rx="6" fill="#7dffb3"/>
+              <path d="M48 58h124c0 62-26 112-62 112S48 120 48 58z" fill="#dffff4" stroke="#7dffb3" stroke-width="5"/>
+              <circle cx="110" cy="108" r="34" fill="#ffd7b0"/>
+              <circle cx="98" cy="104" r="4" fill="#111"/>
+              <circle cx="122" cy="104" r="4" fill="#111"/>
+              <path d="M98 122c8 8 16 8 24 0" stroke="#ff2bd6" stroke-width="3" fill="none"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Skibidi Toilets</h3>
+            <p>Born in Ohio. Raised on negative aura. Absolutely unhinged. They do not knock. They flush.</p>
+            <div class="stat-row">
+              <span class="stat-chip">Rizz 9999</span>
+              <span class="stat-chip">IQ questionable</span>
+              <span class="stat-chip">Threat: porcelain</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="faction faction-camera reveal">
+          <div class="faction-art">
+            <svg viewBox="0 0 220 220" width="200" aria-hidden="true">
+              <rect x="78" y="86" width="64" height="96" rx="10" fill="#1b2a36"/>
+              <rect x="62" y="48" width="96" height="58" rx="10" fill="#4de2ff"/>
+              <circle cx="110" cy="77" r="18" fill="#081018"/>
+              <circle cx="110" cy="77" r="8" fill="#ff3b5c"/>
+              <rect x="150" y="58" width="16" height="10" fill="#ffd84a"/>
+              <rect x="86" y="182" width="18" height="22" fill="#1b2a36"/>
+              <rect x="116" y="182" width="18" height="22" fill="#1b2a36"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Cameramen</h3>
+            <p>Recording everyone's skill issue since day one. If it happened and there is no footage, chat decided it was mid.</p>
+            <div class="stat-row">
+              <span class="stat-chip">Surveillance 100%</span>
+              <span class="stat-chip">Drip 9000</span>
+              <span class="stat-chip">Storage: infinite L's</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="faction faction-speaker reveal">
+          <div class="faction-art">
+            <svg viewBox="0 0 220 220" width="200" aria-hidden="true">
+              <rect x="80" y="92" width="60" height="90" rx="10" fill="#3a1410"/>
+              <rect x="58" y="36" width="104" height="70" rx="12" fill="#ff5a3c"/>
+              <circle cx="92" cy="71" r="16" fill="#1a0705"/>
+              <circle cx="128" cy="71" r="16" fill="#1a0705"/>
+              <circle cx="92" cy="71" r="6" fill="#ffd84a"/>
+              <circle cx="128" cy="71" r="6" fill="#ffd84a"/>
+              <path d="M40 70c-10 10-10 24 0 34" stroke="#ffd84a" stroke-width="4" fill="none"/>
+              <path d="M180 70c10 10 10 24 0 34" stroke="#ffd84a" stroke-width="4" fill="none"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Speakermen</h3>
+            <p>Their bass has enough aura to destroy entire dimensions. Volume is a personality. Neighbors have left the server.</p>
+            <div class="stat-row">
+              <span class="stat-chip">Volume MAX</span>
+              <span class="stat-chip">Rizz 8000</span>
+              <span class="stat-chip">Bass: illegal in 12 states</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="faction faction-tv reveal">
+          <div class="faction-art">
+            <svg viewBox="0 0 220 220" width="200" aria-hidden="true">
+              <rect x="82" y="100" width="56" height="82" rx="10" fill="#241433"/>
+              <rect x="50" y="40" width="120" height="78" rx="8" fill="#c084fc"/>
+              <rect x="60" y="50" width="100" height="58" fill="#12081c"/>
+              <text x="110" y="86" text-anchor="middle" fill="#b8ff3c" font-size="22" font-family="monospace">L</text>
+              <rect x="100" y="118" width="20" height="10" fill="#c084fc"/>
+            </svg>
+          </div>
+          <div>
+            <h3>TV Men</h3>
+            <p>They don't communicate. They simply broadcast your L. Static is their love language. Bombastic side eye included.</p>
+            <div class="stat-row">
+              <span class="stat-chip">Psychological Damage: Classified</span>
+              <span class="stat-chip">Channel: YOUR DOWNFALL</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="section" id="stats" aria-labelledby="statsTitle">
+      <div class="wrap">
+        <p class="kicker reveal">📉 productivity collapse monitor</p>
+        <h2 class="section-title reveal" id="statsTitle">The Situation Is Critical</h2>
+        <p class="lede reveal">This dashboard is tracking the exact moment humanity opened one more Short. Spoiler: it already happened.</p>
+        <div class="monitor reveal" id="monitor">
+          <div class="monitor-head">
+            <span>OHIO SYS.MONITOR v67.0</span>
+            <span>NPC Detection: ENABLED</span>
+            <span>Mewing Streak: CLASSIFIED</span>
+          </div>
+          <div class="stat-grid">
+            <article class="stat-card">
+              <h3>Rizz Level</h3>
+              <div class="stat-value" data-count="9001" data-suffix="+">OVER 9000</div>
+              <div class="bar"><span data-bar="100"></span></div>
+              <span class="stat-label">BEYOND HUMAN COMPREHENSION</span>
+            </article>
+            <article class="stat-card">
+              <h3>Productivity Remaining</h3>
+              <div class="stat-value" data-count="0" data-suffix="%">0%</div>
+              <div class="bar"><span data-bar="2"></span></div>
+              <span class="stat-label">YOU ARE COOKED</span>
+            </article>
+            <article class="stat-card">
+              <h3>Ohio Contamination</h3>
+              <div class="stat-value" data-count="99.99" data-decimals="2" data-suffix="%">99.99%</div>
+              <div class="bar"><span data-bar="99"></span></div>
+              <span class="stat-label">CRITICAL</span>
+            </article>
+            <article class="stat-card">
+              <h3>Aura Generated</h3>
+              <div class="stat-value">∞</div>
+              <div class="bar"><span data-bar="100"></span></div>
+              <span class="stat-label">AND IMMEDIATELY TAXED</span>
+            </article>
+            <article class="stat-card">
+              <h3>Fanum Tax</h3>
+              <div class="stat-value" data-count="100" data-suffix="%">100%</div>
+              <div class="bar"><span data-bar="100"></span></div>
+              <span class="stat-label">NO SNACK LEFT BEHIND</span>
+            </article>
+            <article class="stat-card">
+              <h3>Aura Balance</h3>
+              <div class="stat-value" data-count="-999999">-999999</div>
+              <div class="bar"><span data-bar="8"></span></div>
+              <span class="stat-label">NEGATIVE AURA ARC</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACADEMY -->
+    <section class="section academy" id="academy" aria-labelledby="academyTitle">
+      <div class="wrap">
+        <p class="kicker reveal">🎓 unspoken rizz department</p>
+        <h2 class="section-title reveal" id="academyTitle">Rizz Academy — Become the Rizzler</h2>
+        <p class="lede reveal">Tuition is one (1) remaining brain cell. Graduation is optional. Aura debt is not.</p>
+        <div class="skill-grid">
+          <article class="skill reveal">
+            <div class="skill-top"><span>LVL 99</span><span>ENROLLED</span></div>
+            <h3>Advanced Rizz Engineering</h3>
+            <p>Calculate eye contact vectors. Deploy unspoken rizz. Pretend it was accidental. Chat will know.</p>
+            <div class="bar"><span data-bar="92"></span></div>
+            <p class="diff">Difficulty: DELULU</p>
+          </article>
+          <article class="skill reveal">
+            <div class="skill-top"><span>LVL 80</span><span>LOCKED IN</span></div>
+            <h3>Sigma Mindset</h3>
+            <p>Walk alone. Ignore the group chat. Become the lone wolf of the cafeteria. Sigma grindset, zero homework.</p>
+            <div class="bar"><span data-bar="77"></span></div>
+            <p class="diff">Difficulty: LONE WOLF</p>
+          </article>
+          <article class="skill reveal">
+            <div class="skill-top"><span>LVL 67</span><span>JAWLINE.EXE</span></div>
+            <h3>Mewing Masterclass</h3>
+            <p>Tongue posture so elite it files taxes. Side effects include silence, mystery, and mild confusion from your dentist.</p>
+            <div class="bar"><span data-bar="67"></span></div>
+            <p class="diff">Difficulty: SHEESH</p>
+          </article>
+          <article class="skill reveal">
+            <div class="skill-top"><span>LVL 12</span><span>BROKE</span></div>
+            <h3>Aura Management</h3>
+            <p>Budget your aura like it is Robux. One bad take and the market crashes. Negative aura is still a form of aura. Cope.</p>
+            <div class="bar"><span data-bar="24"></span></div>
+            <p class="diff">Difficulty: COOKED</p>
+          </article>
+          <article class="skill reveal">
+            <div class="skill-top"><span>LVL 01</span><span>OHIO</span></div>
+            <h3>Ohio Survival Training</h3>
+            <p>Rule one: there is no rule one. Rule two: the sky is buffering. Rule three: only in Ohio, and unfortunately you are in Ohio.</p>
+            <div class="bar"><span data-bar="41"></span></div>
+            <p class="diff">Difficulty: ONLY IN OHIO</p>
+          </article>
+          <article class="skill reveal">
+            <div class="skill-top"><span>LVL 50</span><span>HUNGRY</span></div>
+            <h3>Fanum Tax Resistance</h3>
+            <p>Hide your snacks. Guard your fries. The tax collector is already in the chat asking for a bite. No cap.</p>
+            <div class="bar"><span data-bar="50"></span></div>
+            <p class="diff">Difficulty: SUS</p>
+          </article>
+        </div>
+        <div class="btn-row" style="margin-top: 24px;">
+          <button class="btn btn-lime" type="button" data-action="final-form">UNLOCK YOUR FINAL FORM 🗿</button>
+          <button class="btn btn-ghost" type="button" data-action="sigma">BECOME SIGMA</button>
+          <button class="btn btn-ghost" type="button" data-action="rizz">UNLOCK INFINITE RIZZ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GENERATOR -->
+    <section class="section" id="generator" aria-labelledby="genTitle">
+      <div class="wrap">
+        <p class="kicker reveal">🎰 certified yapper machine</p>
+        <h2 class="section-title reveal" id="genTitle">Generate Absolute Cinema</h2>
+        <p class="lede reveal">Press the button. Receive a prophecy. Send it to the group chat. If the phrase is bussin, that is not a compliment. That is a diagnosis.</p>
+        <div class="arcade reveal">
+          <div class="phrase-box" aria-live="polite">
+            <p class="phrase" id="phrase">chat, are we cooked?</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" type="button" data-action="generate">LET HIM COOK 🍳</button>
+            <button class="btn btn-secondary" type="button" data-action="copy" id="copyBtn">COPY THE BRAINROT</button>
+            <button class="btn btn-ghost" type="button" data-action="generate">REGENERATE</button>
+          </div>
+          <p class="copy-status" id="copyStatus" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- OHIO -->
+    <section class="section ohio" id="ohio" aria-labelledby="ohioTitle">
+      <div class="wrap">
+        <p class="kicker reveal">⚠️ forbidden zip code</p>
+        <h2 class="section-title reveal" id="ohioTitle">Ohio Dimension — Enter the Forbidden Zone</h2>
+        <p class="lede reveal">The grass here is rendered at 240p. The birds are NPCs. The Grimace Shake is a weather event.</p>
+        <div class="ohio-stage reveal" id="ohioStage">
+          <span class="warn">WARNING: OHIO</span>
+          <span class="warn">REALITY UNSTABLE</span>
+          <span class="warn">FANUM TAX ZONE</span>
+          <div class="ohio-msgs">
+            <p>YOU HAVE ENTERED OHIO.</p>
+            <p>REALITY.EXE HAS STOPPED WORKING.</p>
+            <p>YOUR AURA IS NO LONGER YOURS.</p>
+            <p>THERE IS NO ESCAPE. ONLY FANUM TAX.</p>
+          </div>
+          <p>Environmental note: trees load after the memes. Local rizz is stored in a haunted vending machine. If you hear a flush, do not turn around. That is just the mayor.</p>
+          <div class="btn-row">
+            <button class="btn btn-primary" type="button" data-action="portal">OPEN THE PORTAL</button>
+            <button class="btn btn-ghost" type="button" data-action="grass">TOUCH GRASS (IMPOSSIBLE)</button>
+            <button class="btn btn-ghost" type="button" data-action="tax">TAX MY FANUM</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAOS BUTTONS -->
+    <section class="section" id="chaos" aria-labelledby="chaosTitle">
+      <div class="wrap">
+        <p class="kicker reveal">🧪 extra unhinged controls</p>
+        <h2 class="section-title reveal" id="chaosTitle">Certified Chaos Panel</h2>
+        <p class="lede reveal">Every button does something. That is the problem. Bro really built a control panel for the downfall.</p>
+        <div class="chaos-strip reveal">
+          <button class="btn btn-ghost" type="button" data-action="cooked">I'M COOKED 💀</button>
+          <button class="btn btn-ghost" type="button" data-action="cook">LET HIM COOK 🍳</button>
+          <button class="btn btn-ghost" type="button" data-action="npc">NPC CHECK</button>
+          <button class="btn btn-ghost" type="button" data-action="yap">CERTIFIED YAP</button>
+        </div>
+        <p class="secret" tabindex="0" data-secret="The toilets can hear you mewing.">psst. the porcelain remembers.</p>
+      </div>
+    </section>
+
+    <!-- FINALE -->
+    <section class="section finale" id="finale" aria-labelledby="finaleTitle">
+      <div class="wrap">
+        <svg class="finale-art" viewBox="0 0 220 240" aria-hidden="true">
+          <rect x="70" y="16" width="80" height="26" rx="6" fill="#ffd84a"/>
+          <path d="M50 54h120c0 58-24 104-60 104S50 112 50 54z" fill="#f4fff9" stroke="#ff2bd6" stroke-width="5"/>
+          <circle cx="110" cy="108" r="32" fill="#ffe0bd"/>
+          <rect x="90" y="100" width="16" height="8" rx="2" fill="#111"/>
+          <rect x="114" y="100" width="16" height="8" rx="2" fill="#111"/>
+          <path d="M96 122h28" stroke="#111" stroke-width="3"/>
+          <text x="110" y="200" text-anchor="middle" font-size="28">🧏</text>
+        </svg>
+        <p class="kicker">🏁 final verdict</p>
+        <h2 class="section-title" id="finaleTitle">YOU ARE NOW ONE OF US</h2>
+        <p class="lede" style="margin-inline: auto;">There is no going back to the old internet. The lore has you. The rizz has left the chat. Absolute cinema, unfortunately.</p>
+        <button class="btn btn-primary" type="button" data-action="fate" id="fateBtn">ACCEPT YOUR FATE</button>
+        <div class="fate-result" id="fateResult" role="status">
+          <strong>CONGRATULATIONS. YOU HAVE OFFICIALLY LOST ALL YOUR AURA.</strong>
+          <p>THERE IS NO GOING BACK. 💀</p>
+        </div>
+        <p class="secret" tabindex="0" data-secret="Konami still works. We checked. Twice. Then we mewed.">hidden patch notes: try the old cheat codes, gamer.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 BRAINROT ZONE. No rights reserved. All aura repossessed.</p>
+      <p class="secret" tabindex="0" data-secret="You found the footer secret. The council awards you 0 aura and a complimentary side eye.">🗿 hover if you are lost in the sauce</p>
     </div>
+  </footer>
 
-    <span class="floating f1">💀</span>
-    <span class="floating f2">🔥</span>
-    <span class="floating f3">🗿</span>
-  </div>
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-relevant="additions"></div>
+  <div class="portal-fx" id="portalFx" aria-hidden="true"></div>
 
-  <div class="scroll-hint">SCROLL TO LOSE AURA ↓</div>
-</section>
-
-<div class="marquee">
-  <div class="marquee-track">
-    <span>SKIBIDI SKIBIDI SKIBIDI 💀</span>
-    <span>ONLY IN OHIO 🗿</span>
-    <span>LET HIM COOK 🍳</span>
-    <span>NEGATIVE AURA DETECTED 📉</span>
-    <span>ABSOLUTE CINEMA 🎬</span>
-    <span>FANUM TAX COLLECTED 💸</span>
-    <span>SKIBIDI SKIBIDI SKIBIDI 💀</span>
-    <span>ONLY IN OHIO 🗿</span>
-    <span>LET HIM COOK 🍳</span>
-    <span>NEGATIVE AURA DETECTED 📉</span>
-    <span>ABSOLUTE CINEMA 🎬</span>
-    <span>FANUM TAX COLLECTED 💸</span>
-  </div>
-</div>
-
-<section class="section lore" id="lore">
-  <div class="reveal">
-    <div class="section-label">// 001 — THE LORE</div>
-    <h2 class="section-heading">KNOW YOUR<br><span class="gradient-text">FACTIONS.</span></h2>
-    <p class="section-description">
-      Four legendary factions. One questionable universe.
-      Pick your side wisely, bro. Your aura depends on it.
-    </p>
-  </div>
-
-  <div class="faction-grid">
-
-    <article class="faction reveal" style="--accent:#ff3cac">
-      <span class="faction-number">FACTION_001</span>
-      <span class="faction-icon">🚽</span>
-      <h3>SKIBIDI TOILETS</h3>
-      <p>Born in Ohio. Raised on negative aura. Absolutely unhinged. They don't follow the rules. They ARE the plumbing.</p>
-      <div class="faction-stat">RIZZ: 9999 / IQ: QUESTIONABLE</div>
-    </article>
-
-    <article class="faction reveal" style="--accent:#00f5d4">
-      <span class="faction-number">FACTION_002</span>
-      <span class="faction-icon">📹</span>
-      <h3>CAMERAMEN</h3>
-      <p>Recording everyone's skill issue since day one. Their footage is evidence. Their presence is surveillance.</p>
-      <div class="faction-stat">SURVEILLANCE: 100% / DRIP: 9000</div>
-    </article>
-
-    <article class="faction reveal" style="--accent:#a855f7">
-      <span class="faction-number">FACTION_003</span>
-      <span class="faction-icon">🔊</span>
-      <h3>SPEAKERMEN</h3>
-      <p>Their bass has enough aura to destroy entire dimensions. They don't talk. They drop the hardest beat imaginable.</p>
-      <div class="faction-stat">VOLUME: MAX / RIZZ: 8000</div>
-    </article>
-
-    <article class="faction reveal" style="--accent:#faff00">
-      <span class="faction-number">FACTION_004</span>
-      <span class="faction-icon">📺</span>
-      <h3>TV MEN</h3>
-      <p>They don't communicate. They simply broadcast your L in 4K. Their silence speaks louder than your entire personality.</p>
-      <div class="faction-stat">PSYCHOLOGICAL DAMAGE: CLASSIFIED</div>
-    </article>
-
-  </div>
-</section>
-
-<section class="section stats-section" id="stats">
-  <div class="reveal">
-    <div class="section-label">// 002 — SYSTEM MONITOR</div>
-    <h2 class="section-heading">THE SITUATION<br>IS <span class="gradient-text">CRITICAL.</span></h2>
-    <p class="section-description">
-      Real-time monitoring of the global brainrot epidemic.
-      These numbers are scientifically questionable.
-    </p>
-  </div>
-
-  <div class="stats-grid">
-
-    <article class="stat-card reveal" style="--accent:#ff3cac;--width:100%">
-      <div class="stat-top"><span>RIZZ_INDEX</span><span class="stat-icon">💋</span></div>
-      <div class="stat-number">OVER 9000</div>
-      <div class="stat-name">RIZZ LEVEL: UNREASONABLE</div>
-      <div class="progress"><span data-progress="100"></span></div>
-    </article>
-
-    <article class="stat-card reveal" style="--accent:#ff4565;--width:0%">
-      <div class="stat-top"><span>PRODUCTIVITY</span><span class="stat-icon">📉</span></div>
-      <div class="stat-number">0%</div>
-      <div class="stat-name">BRO HAS DONE ABSOLUTELY NOTHING</div>
-      <div class="progress"><span data-progress="0"></span></div>
-    </article>
-
-    <article class="stat-card reveal" style="--accent:#a855f7;--width:99%">
-      <div class="stat-top"><span>OHIO_CONTAMINATION</span><span class="stat-icon">🌀</span></div>
-      <div class="stat-number">99.99%</div>
-      <div class="stat-name">REALITY IS QUESTIONABLE</div>
-      <div class="progress"><span data-progress="99"></span></div>
-    </article>
-
-    <article class="stat-card reveal" style="--accent:#00f5d4;--width:100%">
-      <div class="stat-top"><span>AURA_GENERATED</span><span class="stat-icon">✨</span></div>
-      <div class="stat-number">∞</div>
-      <div class="stat-name">UNLIMITED AURA GENERATION</div>
-      <div class="progress"><span data-progress="100"></span></div>
-    </article>
-
-    <article class="stat-card reveal" style="--accent:#faff00;--width:100%">
-      <div class="stat-top"><span>FANUM_TAX</span><span class="stat-icon">💸</span></div>
-      <div class="stat-number">100%</div>
-      <div class="stat-name">YOUR SNACKS ARE NOT SAFE</div>
-      <div class="progress"><span data-progress="100"></span></div>
-    </article>
-
-    <article class="stat-card reveal" style="--accent:#39ff88;--width:100%">
-      <div class="stat-top"><span>NPC_DETECTION</span><span class="stat-icon">🤖</span></div>
-      <div class="stat-number">ENABLED</div>
-      <div class="stat-name">BRO IS WATCHING THE SIMULATION</div>
-      <div class="progress"><span data-progress="100"></span></div>
-    </article>
-
-  </div>
-</section>
-
-<section class="section academy" id="academy">
-  <div class="reveal">
-    <div class="section-label">// 003 — EDUCATIONAL FRAUD</div>
-    <h2 class="section-heading">RIZZ <span class="gradient-text">ACADEMY.</span></h2>
-    <p class="section-description">
-      Six completely unnecessary courses.
-      Zero recognized qualifications.
-      Infinite confidence.
-    </p>
-  </div>
-
-  <div class="academy-grid">
-
-    <article class="course reveal">
-      <div class="course-header">
-        <span class="course-emoji">💋</span>
-        <span class="level">LEVEL 99</span>
-      </div>
-      <h3>Advanced Rizz Engineering</h3>
-      <p>Study the ancient art of saying absolutely nothing with maximum confidence.</p>
-      <div class="course-progress"><span style="width:92%"></span></div>
-      <div class="course-footer"><span>DIFFICULTY: DELULU</span><span>92% COOKED</span></div>
-    </article>
-
-    <article class="course reveal">
-      <div class="course-header">
-        <span class="course-emoji">🗿</span>
-        <span class="level">LEVEL 100</span>
-      </div>
-      <h3>Sigma Mindset</h3>
-      <p>Learn to stare dramatically at absolutely nothing. Become the main character of an empty room.</p>
-      <div class="course-progress"><span style="width:85%"></span></div>
-      <div class="course-footer"><span>DIFFICULTY: EXTREME</span><span>85% COOKED</span></div>
-    </article>
-
-    <article class="course reveal">
-      <div class="course-header">
-        <span class="course-emoji">🤫</span>
-        <span class="level">LEVEL 50</span>
-      </div>
-      <h3>Mewing Masterclass</h3>
-      <p>Unlock the mysterious secrets of the silent protagonist. Yapping is prohibited.</p>
-      <div class="course-progress"><span style="width:67%"></span></div>
-      <div class="course-footer"><span>DIFFICULTY: SUS</span><span>67% COOKED</span></div>
-    </article>
-
-    <article class="course reveal">
-      <div class="course-header">
-        <span class="course-emoji">✨</span>
-        <span class="level">LEVEL 80</span>
-      </div>
-      <h3>Aura Management</h3>
-      <p>Learn how to stop losing 500 aura every time you open your mouth.</p>
-      <div class="course-progress"><span style="width:43%"></span></div>
-      <div class="course-footer"><span>DIFFICULTY: GOATED</span><span>43% COOKED</span></div>
-    </article>
-
-    <article class="course reveal">
-      <div class="course-header">
-        <span class="course-emoji">🌀</span>
-        <span class="level">LEVEL 404</span>
-      </div>
-      <h3>Ohio Survival Training</h3>
-      <p>Reality is broken. The GPS is lying. Every road leads to another dimension.</p>
-      <div class="course-progress"><span style="width:99%"></span></div>
-      <div class="course-footer"><span>DIFFICULTY: IMPOSSIBLE</span><span>99% COOKED</span></div>
-    </article>
-
-    <article class="course reveal">
-      <div class="course-header">
-        <span class="course-emoji">🍗</span>
-        <span class="level">LEVEL 75</span>
-      </div>
-      <h3>Fanum Tax Resistance</h3>
-      <p>Protect your snacks. Defend your food. Trust absolutely nobody around the kitchen.</p>
-      <div class="course-progress"><span style="width:12%"></span></div>
-      <div class="course-footer"><span>DIFFICULTY: COOKED</span><span>12% COOKED</span></div>
-    </article>
-
-  </div>
-
-  <div style="text-align:center;margin-top:45px" class="reveal">
-    <button class="btn btn-primary" id="final-form">UNLOCK YOUR FINAL FORM 🗿</button>
-  </div>
-</section>
-
-<section class="section generator" id="generator">
-  <div class="reveal">
-    <div class="section-label">// 004 — ARTIFICIAL INTELLIGENCE (QUESTIONABLE)</div>
-    <h2 class="section-heading">GENERATE<br><span class="gradient-text">ABSOLUTE CINEMA.</span></h2>
-    <p class="section-description">
-      Need something completely unnecessary to say?
-      The brainrot machine has you covered, fr fr.
-    </p>
-  </div>
-
-  <div class="generator-box reveal">
-    <div class="generator-tag">✦ BRAINROT GENERATOR v9.9.9 ✦</div>
-
-    <div class="phrase" id="phrase" aria-live="polite">
-      bro is NOT beating the allegations 💀
-    </div>
-
-    <div class="generator-actions">
-      <button class="btn btn-primary" id="generate">GENERATE BRAINROT ⚡</button>
-      <button class="btn btn-secondary" id="copy">COPY PHRASE 📋</button>
-    </div>
-
-    <div class="generator-counter">
-      GENERATED PHRASES: <span id="counter">000</span> // RARE DROPS: <span id="rare-count">0</span>
+  <div class="overlay" id="konamiOverlay" role="dialog" aria-modal="true" aria-labelledby="konamiTitle" hidden>
+    <div class="overlay-card">
+      <h2 id="konamiTitle">KONAMI CODE ACCEPTED</h2>
+      <p>THE TOILETVERSE HAS GRANTED YOU ADMIN RIZZ. THIS CHANGES NOTHING. YOU ARE STILL IN OHIO.</p>
+      <p>CERTIFIED SIGMA MOMENT. 🗿🍷</p>
+      <button class="btn btn-primary" type="button" data-action="close-konami">RETURN TO THE FLUSH</button>
     </div>
   </div>
-</section>
 
-<section class="section ohio" id="ohio">
-  <div class="ohio-content">
-    <div class="ohio-art reveal">
-      <div class="portal"></div>
-      <div class="warning one">⚠ REALITY UNSTABLE</div>
-      <div class="warning two">⚠ TOUCH GRASS DENIED</div>
-    </div>
-
-    <div class="ohio-copy reveal">
-      <div class="section-label">// 005 — DIMENSIONAL ANOMALY</div>
-      <h2>ONLY IN<br><span class="gradient-text">OHIO.</span></h2>
-
-      <p>
-        You thought this was a normal website?
-        That's crazy. The laws of physics have resigned.
-        Your aura is now government property.
-        There is no escape. Only Fanum Tax.
-      </p>
-
-      <div class="ohio-terminal">
-        &gt; CONNECTING_TO_OHIO.exe<br>
-        &gt; LOADING REALITY... FAILED<br>
-        &gt; DETECTING RIZZ... OVERFLOW<br>
-        &gt; WARNING: NPC ACTIVITY DETECTED<br>
-        &gt; STATUS: YOU ARE COOKED 💀
-      </div>
-
-      <button class="btn btn-primary" id="portal-btn">OPEN THE PORTAL 🌀</button>
+  <div class="overlay" id="secretOverlay" role="dialog" aria-modal="true" aria-labelledby="secretTitle" hidden>
+    <div class="overlay-card">
+      <h2 id="secretTitle">FORBIDDEN FLUSH UNLOCKED</h2>
+      <p>You clicked the logo like it owed you Robux. The toilets convened. Verdict: skill issue, but make it fashion.</p>
+      <button class="btn btn-secondary" type="button" data-action="close-secret">AIGHT BET</button>
     </div>
   </div>
-</section>
 
-<section class="verdict" id="verdict">
-  <div class="section-label">// FINAL BOSS — ACCEPT YOUR DESTINY</div>
-  <span class="verdict-emoji">🗿</span>
-  <h2>YOU ARE NOW<br><span class="gradient-text">ONE OF US.</span></h2>
-  <p>The council has reviewed your aura. The verdict is final.</p>
-  <button class="btn btn-primary" id="accept">ACCEPT YOUR FATE 💀</button>
-</section>
+  <script>
+    (function () {
+      "use strict";
 
-</main>
+      document.documentElement.classList.add("js");
 
-<footer>
-  <div class="footer-content">
-    <div class="logo">SKIBIDI<span>.EXE</span></div>
-    <p>
-      © 2026 BRAINROT INDUSTRIES.<br>
-      ENGINEERED WITH <strong>NEGATIVE AURA</strong> AND QUESTIONABLE DECISIONS.
-    </p>
-    <p>NO RIZZ. NO REFUNDS. NO GRASS.</p>
-  </div>
-</footer>
+      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      var toastStack = document.getElementById("toastStack");
+      var phraseEl = document.getElementById("phrase");
+      var copyStatus = document.getElementById("copyStatus");
+      var lastPhrase = phraseEl.textContent;
+      var logoClicks = 0;
+      var konami = [];
+      var KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+      var audioOn = false;
+      var audioCtx = null;
+      var notifyTimer = 0;
+      var emojiTimer = 0;
+      var fateArmed = false;
 
-<div class="toast-container" id="toast-container" aria-live="polite"></div>
+      var phrases = [
+        "bro is NOT beating the allegations 💀",
+        "negative aura detected.",
+        "absolute cinema.",
+        "fanum tax has been initiated.",
+        "chat, are we cooked?",
+        "rizz levels beyond human comprehension.",
+        "bro entered his villain arc.",
+        "only in ohio.",
+        "certified yapper detected.",
+        "the council has decided: skill issue.",
+        "bro is farming aura in 4K.",
+        "let him cook. the kitchen is on fire.",
+        "mewing streak interrupted. +999 aura lost.",
+        "unspoken rizz just entered the lobby.",
+        "grimace shake advisory in effect.",
+        "bombastic side eye from the TV men.",
+        "npc pathfinding to the fridge.",
+        "delulu is the solulu until ohio loads.",
+        "gyatt check failed. aura check also failed.",
+        "sheesh. the toilet just mogged the cameraman.",
+        "this ohio forecast is bussin. unfortunately."
+      ];
 
-<div id="event-overlay" role="dialog" aria-modal="true" aria-labelledby="event-title">
-  <div class="event-content">
-    <span class="event-emoji">💀</span>
-    <h2 id="event-title">ABSOLUTE CINEMA.</h2>
-    <p id="event-description">THE COUNCIL HAS DECIDED.</p>
-    <button class="btn btn-primary" id="close-event">RETURN TO REALITY (IMPOSSIBLE)</button>
-  </div>
-</div>
+      var rarePhrases = [
+        "RARE DROP: the rizzler has entered the chat and immediately paid fanum tax.",
+        "MYTHIC: unspoken rizz so loud the speakermen filed a noise complaint.",
+        "OHIO LEGENDARY: reality.exe apologized and asked for a second chance.",
+        "GOATED: you generated the phrase that generates other phrases."
+      ];
 
-<script>
-(() => {
-  "use strict";
+      var emojiSets = ["💀😭🗿", "🔥🧏🤫", "🍷💀🗣️", "🗿🔥😭", "💀🤫🍷"];
 
-  const $ = selector => document.querySelector(selector);
-  const $$ = selector => document.querySelectorAll(selector);
+      var notices = [
+        "BRO JUST LOST 500 AURA.",
+        "THE RIZZLER HAS ENTERED THE CHAT.",
+        "WARNING: OHIO DIMENSION DETECTED.",
+        "CHAT, IS THIS REAL?",
+        "BRO IS COOKED BEYOND REPAIR.",
+        "FANUM TAX COLLECTED SUCCESSFULLY.",
+        "SUSPENSE LEVELS ARE EDGING TOWARD CRITICAL.",
+        "CERTIFIED SIGMA MOMENT.",
+        "500 AURA HAS BEEN DEDUCTED.",
+        "THE RIZZLER IS WATCHING.",
+        "OHIO IS APPROACHING.",
+        "FANUM TAX SUCCESSFULLY COLLECTED."
+      ];
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var floaters = ["💀", "😭", "🗿", "🗣️", "🔥", "🧏", "🤫", "🍷", "🚽", "📷"];
 
-  // ==========================================
-  // CUSTOM CURSOR
-  // ==========================================
-
-  const cursor = $("#cursor");
-  const ring = $("#cursor-ring");
-
-  if (window.matchMedia("(pointer:fine)").matches && !reducedMotion) {
-    let mouseX = 0;
-    let mouseY = 0;
-    let ringX = 0;
-    let ringY = 0;
-
-    document.addEventListener("mousemove", event => {
-      mouseX = event.clientX;
-      mouseY = event.clientY;
-
-      cursor.style.left = mouseX + "px";
-      cursor.style.top = mouseY + "px";
-    });
-
-    function animateCursor() {
-      ringX += (mouseX - ringX) * .15;
-      ringY += (mouseY - ringY) * .15;
-
-      ring.style.left = ringX + "px";
-      ring.style.top = ringY + "px";
-
-      requestAnimationFrame(animateCursor);
-    }
-
-    animateCursor();
-
-    $$("a, button, .faction, .course").forEach(element => {
-      element.addEventListener("mouseenter", () => {
-        ring.style.width = "55px";
-        ring.style.height = "55px";
-      });
-
-      element.addEventListener("mouseleave", () => {
-        ring.style.width = "36px";
-        ring.style.height = "36px";
-      });
-    });
-  }
-
-  // ==========================================
-  // MOBILE NAVIGATION
-  // ==========================================
-
-  $("#menu-btn").addEventListener("click", () => {
-    const links = $("#nav-links");
-    const isOpen = links.classList.toggle("open");
-
-    $("#menu-btn").setAttribute("aria-expanded", String(isOpen));
-    $("#menu-btn").textContent = isOpen ? "✕" : "☰";
-  });
-
-  $$("#nav-links a").forEach(link => {
-    link.addEventListener("click", () => {
-      $("#nav-links").classList.remove("open");
-      $("#menu-btn").textContent = "☰";
-      $("#menu-btn").setAttribute("aria-expanded", "false");
-    });
-  });
-
-  // ==========================================
-  // SCROLL REVEAL
-  // ==========================================
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
+      function $(sel, root) {
+        return (root || document).querySelector(sel);
       }
-    });
-  }, { threshold: .12 });
 
-  $$(".reveal").forEach(element => observer.observe(element));
+      function $all(sel, root) {
+        return Array.prototype.slice.call((root || document).querySelectorAll(sel));
+      }
 
-  const progressObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.querySelectorAll("[data-progress]").forEach(bar => {
-          bar.style.width = bar.dataset.progress + "%";
+      function rand(list) {
+        return list[Math.floor(Math.random() * list.length)];
+      }
+
+      function toast(message) {
+        while (toastStack.children.length >= 4) {
+          toastStack.removeChild(toastStack.firstChild);
+        }
+        var el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = message;
+        toastStack.appendChild(el);
+        window.setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 4200);
+      }
+
+      function beep(freq, dur) {
+        if (!audioOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = "square";
+          osc.frequency.value = freq || 220;
+          gain.gain.value = 0.04;
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + (dur || 0.08));
+        } catch (err) {
+          audioOn = false;
+        }
+      }
+
+      function openOverlay(id) {
+        var overlay = document.getElementById(id);
+        overlay.hidden = false;
+        overlay.classList.add("is-on");
+        var btn = overlay.querySelector("button");
+        if (btn) btn.focus();
+      }
+
+      function closeOverlay(id) {
+        var overlay = document.getElementById(id);
+        overlay.classList.remove("is-on");
+        overlay.hidden = true;
+      }
+
+      function generatePhrase() {
+        var rare = Math.random() < 0.12;
+        var next = rare ? rand(rarePhrases) : rand(phrases);
+        if (next === lastPhrase) next = rand(phrases);
+        lastPhrase = next;
+        var decorated = rand(emojiSets) + " " + next + " " + rand(emojiSets);
+        phraseEl.classList.add("is-swap");
+        window.setTimeout(function () {
+          phraseEl.textContent = decorated;
+          phraseEl.classList.toggle("rare", rare);
+          phraseEl.classList.remove("is-swap");
+          if (rare) toast("RARE BRAINROT DROP. ABSOLUTE CINEMA.");
+        }, reducedMotion ? 0 : 180);
+        beep(rare ? 520 : 280, 0.09);
+      }
+
+      function copyPhrase() {
+        var text = phraseEl.textContent;
+        function ok() {
+          copyStatus.textContent = "COPIED. THE CHAT SAW THAT. 💀";
+          toast("BRAINROT COPIED. GO YAP.");
+        }
+        function fail() {
+          var range = document.createRange();
+          range.selectNodeContents(phraseEl);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          phraseEl.setAttribute("tabindex", "0");
+          phraseEl.focus();
+          copyStatus.textContent = "clipboard blocked. phrase selected — hit ctrl+c like a true npc.";
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(ok).catch(function () {
+            fallbackCopy(text, ok, fail);
+          });
+        } else {
+          fallbackCopy(text, ok, fail);
+        }
+      }
+
+      function fallbackCopy(text, ok, fail) {
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.left = "-9999px";
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand("copy") ? ok() : fail();
+        } catch (err) {
+          fail();
+        }
+        document.body.removeChild(area);
+      }
+
+      function spawnEmoji() {
+        if (reducedMotion) return;
+        var node = document.createElement("span");
+        node.className = "float-emoji";
+        node.textContent = rand(floaters);
+        node.style.left = Math.random() * 100 + "vw";
+        node.style.bottom = "-20px";
+        document.body.appendChild(node);
+        window.setTimeout(function () {
+          if (node.parentNode) node.parentNode.removeChild(node);
+        }, 4600);
+      }
+
+      function animateCounters() {
+        $all("[data-count]").forEach(function (el) {
+          var target = parseFloat(el.getAttribute("data-count"));
+          var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+          var suffix = el.getAttribute("data-suffix") || "";
+          if (reducedMotion) {
+            el.textContent = target.toFixed(decimals) + suffix;
+            return;
+          }
+          var start = 0;
+          var t0 = performance.now();
+          function tick(now) {
+            var p = Math.min(1, (now - t0) / 1200);
+            var val = start + (target - start) * p;
+            el.textContent = val.toFixed(decimals) + suffix;
+            if (p < 1) requestAnimationFrame(tick);
+            else if (target === 9001) el.textContent = "OVER 9000";
+          }
+          requestAnimationFrame(tick);
         });
-
-        progressObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: .3 });
-
-  $$(".stat-card").forEach(card => progressObserver.observe(card));
-
-  // ==========================================
-  // TOAST NOTIFICATIONS
-  // ==========================================
-
-  const notifications = [
-    "BRO JUST LOST 500 AURA.",
-    "THE RIZZLER HAS ENTERED THE CHAT.",
-    "OHIO IS APPROACHING.",
-    "FANUM TAX SUCCESSFULLY COLLECTED.",
-    "CHAT, IS THIS REAL?",
-    "NEGATIVE AURA DETECTED.",
-    "BRO IS COOKED BEYOND REPAIR.",
-    "CERTIFIED SIGMA MOMENT.",
-    "NPC BEHAVIOR DETECTED.",
-    "THE GRIMACE SHAKE INCIDENT HAS BEEN REPORTED.",
-    "YOUR LAST TWO BRAIN CELLS ARE FIGHTING.",
-    "THE COUNCIL IS WATCHING.",
-    "SUSPENSE LEVELS ARE APPROACHING CRITICAL.",
-    "BRO JUST GOT MOGGED BY A TOASTER.",
-    "UNSPOKEN RIZZ DETECTED."
-  ];
-
-  const toastContainer = $("#toast-container");
-
-  function showToast(message) {
-    const toast = document.createElement("div");
-    toast.className = "toast";
-
-    const title = document.createElement("strong");
-    title.textContent = "⚠ SYSTEM NOTIFICATION";
-
-    const content = document.createElement("span");
-    content.textContent = message;
-
-    toast.append(title, content);
-    toastContainer.appendChild(toast);
-
-    while (toastContainer.children.length > 3) {
-      toastContainer.firstElementChild.remove();
-    }
-
-    setTimeout(() => {
-      toast.classList.add("out");
-      setTimeout(() => toast.remove(), 300);
-    }, 3500);
-  }
-
-  let notificationTimer;
-
-  function scheduleNotification() {
-    notificationTimer = setTimeout(() => {
-      showToast(notifications[Math.floor(Math.random() * notifications.length)]);
-      scheduleNotification();
-    }, 12000 + Math.random() * 15000);
-  }
-
-  scheduleNotification();
-
-  // ==========================================
-  // BRAINROT GENERATOR
-  // ==========================================
-
-  const phrases = [
-    "bro is NOT beating the allegations 💀",
-    "negative aura detected.",
-    "absolute cinema. 🎬",
-    "fanum tax has been initiated.",
-    "chat, are we cooked?",
-    "rizz levels beyond human comprehension.",
-    "bro entered his villain arc.",
-    "only in ohio.",
-    "certified yapper detected.",
-    "the council has decided: skill issue.",
-    "bro is farming aura in 4K.",
-    "let him cook. the kitchen is on fire.",
-    "mewing streak interrupted. +999 aura lost.",
-    "the intrusive thoughts won the debate.",
-    "bro got mogged by a microwave.",
-    "it's giving unemployed final boss.",
-    "chat, the simulation is lagging.",
-    "unc status: activated.",
-    "this is NOT very skibidi of you.",
-    "bro has the rizz of a wet cardboard box.",
-    "sigma detected. deploying grass.",
-    "the gyatt committee requests your presence.",
-    "one must imagine bro happy.",
-    "W aura. L decision making.",
-    "bro is the final boss of procrastination.",
-    "the Ohio cinematic universe expands.",
-    "no thoughts, just skibidi.",
-    "this situation is beyond delulu.",
-    "bro got ratioed by a refrigerator.",
-    "the Grimace Shake was the beginning.",
-    "I fear the aura is not recoverable.",
-    "the vibes are immaculate. the decisions are not.",
-    "this is an emergency meeting of the yappers.",
-    "rizz.exe has stopped responding.",
-    "bro is operating on 2% battery and 0% wisdom.",
-    "the mewing streak is classified information."
-  ];
-
-  const rarePhrases = [
-    "🌟 LEGENDARY DROP: BRO HAS ASCENDED BEYOND THE RIZZ DIMENSION.",
-    "👑 SECRET SIGMA PROTOCOL ACTIVATED. THE COUNCIL IS SPEECHLESS.",
-    "💀 RARE EVENT: THE TOILETVERSE HAS SELECTED ITS CHOSEN ONE.",
-    "🗿 YOU HAVE UNLOCKED THE FORBIDDEN OHIO LORE.",
-    "🎬 ABSOLUTE CINEMA. EVEN THE CAMERAMEN ARE CRYING."
-  ];
-
-  let generated = 0;
-  let rare = 0;
-  let currentPhrase = phrases[0];
-
-  function generatePhrase() {
-    const isRare = Math.random() < .08;
-
-    const pool = isRare ? rarePhrases : phrases;
-    let next;
-
-    do {
-      next = pool[Math.floor(Math.random() * pool.length)];
-    } while (next === currentPhrase && pool.length > 1);
-
-    currentPhrase = next;
-
-    const phraseElement = $("#phrase");
-    phraseElement.classList.remove("animate");
-
-    void phraseElement.offsetWidth;
-
-    phraseElement.textContent = next;
-    phraseElement.classList.add("animate");
-
-    generated++;
-
-    if (isRare) {
-      rare++;
-      showToast("🌟 LEGENDARY BRAINROT DROP UNLOCKED!");
-      launchConfetti(65);
-    }
-
-    $("#counter").textContent = String(generated).padStart(3, "0");
-    $("#rare-count").textContent = rare;
-  }
-
-  $("#generate").addEventListener("click", generatePhrase);
-
-  $("#copy").addEventListener("click", async () => {
-    const text = currentPhrase;
-    const button = $("#copy");
-
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-      } else {
-        const textarea = document.createElement("textarea");
-        textarea.value = text;
-        textarea.style.position = "fixed";
-        textarea.style.opacity = "0";
-        document.body.appendChild(textarea);
-        textarea.select();
-
-        const successful = document.execCommand("copy");
-        textarea.remove();
-
-        if (!successful) throw new Error("Copy failed");
+        $all("[data-bar]").forEach(function (bar) {
+          bar.style.width = bar.getAttribute("data-bar") + "%";
+        });
       }
 
-      button.textContent = "COPIED. ABSOLUTE W 📋";
-      showToast("BRAINROT COPIED TO CLIPBOARD.");
-
-      setTimeout(() => {
-        button.textContent = "COPY PHRASE 📋";
-      }, 2000);
-
-    } catch {
-      showToast("COPY FAILED. SELECT THE TEXT MANUALLY.");
-    }
-  });
-
-  // ==========================================
-  // EVENT OVERLAY
-  // ==========================================
-
-  const overlay = $("#event-overlay");
-  const eventTitle = $("#event-title");
-  const eventDescription = $("#event-description");
-
-  function triggerEvent(title, description) {
-    eventTitle.textContent = title;
-    eventDescription.textContent = description;
-    overlay.classList.add("active");
-
-    $("#close-event").focus();
-
-    if (!reducedMotion) launchConfetti(100);
-  }
-
-  function closeEvent() {
-    overlay.classList.remove("active");
-  }
-
-  $("#close-event").addEventListener("click", closeEvent);
-
-  overlay.addEventListener("click", event => {
-    if (event.target === overlay) closeEvent();
-  });
-
-  // ==========================================
-  // HERO INTERACTIONS
-  // ==========================================
-
-  $("#not-ready").addEventListener("click", () => {
-    triggerEvent(
-      "TOO LATE. 💀",
-      "BRO, YOU CLICKED THE BUTTON. THE TOILETVERSE HAS ALREADY CLAIMED YOUR AURA."
-    );
-  });
-
-  $("#final-form").addEventListener("click", () => {
-    triggerEvent(
-      "SIGMA PROTOCOL.",
-      "CONGRATULATIONS. YOU HAVE REACHED LEVEL 9999 OF UNNECESSARY CONFIDENCE. GO TOUCH GRASS."
-    );
-  });
-
-  // ==========================================
-  // OHIO PORTAL
-  // ==========================================
-
-  $("#portal-btn").addEventListener("click", () => {
-    document.body.style.transition = "filter .5s";
-    document.body.style.filter = "hue-rotate(120deg)";
-
-    setTimeout(() => {
-      document.body.style.filter = "none";
-
-      triggerEvent(
-        "WELCOME TO OHIO.",
-        "REALITY.EXE HAS STOPPED WORKING. YOUR AURA IS NO LONGER YOURS. THERE IS NO ESCAPE."
-      );
-    }, 600);
-
-    showToast("DIMENSIONAL PORTAL OPENED.");
-  });
-
-  // ==========================================
-  // FINAL VERDICT
-  // ==========================================
-
-  $("#accept").addEventListener("click", () => {
-    triggerEvent(
-      "CONGRATULATIONS. 💀",
-      "YOU HAVE OFFICIALLY LOST ALL YOUR AURA. THERE IS NO GOING BACK."
-    );
-
-    showToast("WELCOME TO THE COUNCIL.");
-  });
-
-  // ==========================================
-  // SECRET LOGO
-  // ==========================================
-
-  let logoClicks = 0;
-  let logoTimer;
-
-  $("#secret-logo").addEventListener("click", () => {
-    logoClicks++;
-
-    clearTimeout(logoTimer);
-
-    logoTimer = setTimeout(() => {
-      logoClicks = 0;
-    }, 2000);
-
-    if (logoClicks >= 5) {
-      logoClicks = 0;
-
-      triggerEvent(
-        "SECRET LORE UNLOCKED.",
-        "THE FIRST TOILET WAS BUILT IN ANCIENT OHIO. THE COUNCIL HAS KEPT THIS INFORMATION CLASSIFIED FOR 999 YEARS."
-      );
-
-      showToast("EASTER EGG FOUND. +1000 AURA.");
-    }
-  });
-
-  // ==========================================
-  // KONAMI CODE
-  // ==========================================
-
-  const konamiCode = [
-    "ArrowUp", "ArrowUp",
-    "ArrowDown", "ArrowDown",
-    "ArrowLeft", "ArrowRight",
-    "ArrowLeft", "ArrowRight",
-    "b", "a"
-  ];
-
-  let konamiPosition = 0;
-
-  document.addEventListener("keydown", event => {
-    const key = event.key.length === 1
-      ? event.key.toLowerCase()
-      : event.key;
-
-    if (key === konamiCode[konamiPosition]) {
-      konamiPosition++;
-
-      if (konamiPosition === konamiCode.length) {
-        konamiPosition = 0;
-
-        triggerEvent(
-          "KONAMI RIZZ UNLOCKED. 🗿",
-          "YOU HAVE DISCOVERED THE FORBIDDEN CODE. THE COUNCIL RECOGNIZES YOUR CONTRIBUTION. +999999 AURA."
-        );
-
-        showToast("SECRET KONAMI PROTOCOL ACTIVATED.");
+      function setupObserver() {
+        if (!("IntersectionObserver" in window)) {
+          $all(".reveal").forEach(function (el) { el.classList.add("is-in"); });
+          animateCounters();
+          return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-in");
+            if (entry.target.id === "monitor") animateCounters();
+            io.unobserve(entry.target);
+          });
+        }, { threshold: 0.2 });
+        $all(".reveal, #monitor").forEach(function (el) { io.observe(el); });
       }
-    } else {
-      konamiPosition = key === konamiCode[0] ? 1 : 0;
-    }
 
-    if (event.key === "Escape") closeEvent();
-  });
+      function setupCursor() {
+        var coarsePointer = window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(hover: none)").matches;
+        if (!finePointer || coarsePointer || reducedMotion || navigator.maxTouchPoints > 0) return;
+        document.body.classList.add("has-cursor");
+        var dot = $(".cursor-dot");
+        var ring = $(".cursor-ring");
+        var x = 0, y = 0, rx = 0, ry = 0;
+        document.addEventListener("mousemove", function (e) {
+          x = e.clientX;
+          y = e.clientY;
+          dot.style.transform = "translate(" + x + "px, " + y + "px) translate(-50%, -50%)";
+        });
+        function loop() {
+          rx += (x - rx) * 0.18;
+          ry += (y - ry) * 0.18;
+          ring.style.transform = "translate(" + rx + "px, " + ry + "px) translate(-50%, -50%)";
+          requestAnimationFrame(loop);
+        }
+        loop();
+      }
 
-  // ==========================================
-  // CONFETTI SYSTEM
-  // ==========================================
+      function setupNav() {
+        var btn = document.getElementById("menuBtn");
+        var links = document.getElementById("navLinks");
+        btn.addEventListener("click", function () {
+          var open = links.classList.toggle("is-open");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        links.addEventListener("click", function (e) {
+          if (e.target.tagName === "A") {
+            links.classList.remove("is-open");
+            btn.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
 
-  const canvas = $("#confetti");
-  const ctx = canvas.getContext("2d");
+      function handleAction(action) {
+        beep(300, 0.06);
+        if (action === "enter") {
+          document.getElementById("lore").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+          toast("WELCOME TO THE TOILETVERSE. WIPE YOUR EXPECTATIONS.");
+        } else if (action === "not-ready") {
+          toast("TOO LATE BRO. OHIO ALREADY BUFFERED YOU IN.");
+          document.body.classList.add("cooked");
+        } else if (action === "generate" || action === "cook") {
+          if (action === "cook") toast("LET HIM COOK. THE SMOKE ALARM IS A PAID ACTOR.");
+          generatePhrase();
+          document.getElementById("generator").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+        } else if (action === "copy") {
+          copyPhrase();
+        } else if (action === "final-form") {
+          toast("FINAL FORM UNLOCKED: YOU ARE NOW A SLIGHTLY MORE CONFIDENT NPC.");
+          document.body.classList.add("sigma-mode");
+        } else if (action === "sigma") {
+          document.body.classList.toggle("sigma-mode");
+          toast("SIGMA MODE TOGGLED. LONE WOLF OF THE GROUP PROJECT.");
+        } else if (action === "rizz") {
+          toast("INFINITE RIZZ UNLOCKED. BATTERY NOT INCLUDED. AURA STILL NEGATIVE.");
+        } else if (action === "portal") {
+          var fx = document.getElementById("portalFx");
+          var ohio = document.getElementById("ohio");
+          fx.classList.add("is-on");
+          ohio.classList.add("is-open");
+          toast("PORTAL OPEN. REALITY.EXE HAS STOPPED WORKING.");
+          window.setTimeout(function () { fx.classList.remove("is-on"); }, reducedMotion ? 50 : 1200);
+        } else if (action === "grass") {
+          toast("ERROR 404: GRASS NOT FOUND IN THIS DIMENSION.");
+        } else if (action === "tax") {
+          toast("FANUM TAX COLLECTED SUCCESSFULLY. YOUR FRIES NOW BELONG TO THE LORE.");
+        } else if (action === "cooked") {
+          document.body.classList.add("cooked");
+          toast("BRO IS COOKED BEYOND REPAIR.");
+        } else if (action === "npc") {
+          toast("NPC DETECTION: ENABLED. RESULTS: IT'S YOU, BESTIE.");
+        } else if (action === "yap") {
+          toast("CERTIFIED YAPPER DETECTED. THIS NOTIFICATION IS PART OF THE YAP.");
+        } else if (action === "fate") {
+          if (!fateArmed) {
+            fateArmed = true;
+            document.getElementById("fateBtn").textContent = "YES I AM SURE 💀";
+            toast("CONFIRM YOUR L. THE COUNCIL IS WAITING.");
+          } else {
+            document.getElementById("fateResult").classList.add("is-on");
+            toast("CONGRATULATIONS. YOU HAVE OFFICIALLY LOST ALL YOUR AURA.");
+          }
+        } else if (action === "close-konami") {
+          closeOverlay("konamiOverlay");
+        } else if (action === "close-secret") {
+          closeOverlay("secretOverlay");
+        }
+      }
 
-  let particles = [];
-  let animationId = null;
+      document.addEventListener("click", function (e) {
+        var actionEl = e.target.closest("[data-action]");
+        if (actionEl) handleAction(actionEl.getAttribute("data-action"));
 
-  function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
-
-  resizeCanvas();
-  window.addEventListener("resize", resizeCanvas);
-
-  function launchConfetti(amount = 50) {
-    if (reducedMotion) return;
-
-    const colors = ["#ff3cac", "#00f5d4", "#a855f7", "#faff00", "#39ff88"];
-
-    for (let i = 0; i < amount; i++) {
-      particles.push({
-        x: Math.random() * canvas.width,
-        y: -20 - Math.random() * canvas.height * .3,
-        vx: (Math.random() - .5) * 7,
-        vy: Math.random() * 5 + 2,
-        size: Math.random() * 7 + 3,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        rotation: Math.random() * 360,
-        rotationSpeed: (Math.random() - .5) * 10,
-        life: 150 + Math.random() * 70
+        var secretEl = e.target.closest("[data-secret]");
+        if (secretEl) toast(secretEl.getAttribute("data-secret"));
       });
-    }
 
-    if (!animationId) animateConfetti();
-  }
+      document.getElementById("logo").addEventListener("click", function (e) {
+        e.preventDefault();
+        logoClicks += 1;
+        if (logoClicks >= 7) {
+          logoClicks = 0;
+          openOverlay("secretOverlay");
+          toast("FORBIDDEN FLUSH. THE LOGO WAS THE IMPOSTOR.");
+        } else if (logoClicks === 1) {
+          document.getElementById("hero").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+        } else {
+          toast("LOGO CLICKS: " + logoClicks + "/7. KEEP GOING, YAPPER.");
+        }
+      });
 
-  function animateConfetti() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+      document.getElementById("audioBtn").addEventListener("click", function () {
+        audioOn = !audioOn;
+        this.setAttribute("aria-pressed", audioOn ? "true" : "false");
+        this.setAttribute("aria-label", audioOn ? "Mute ridiculous sound effects" : "Unmute ridiculous sound effects");
+        this.textContent = audioOn ? "🔊" : "🔇";
+        if (audioOn) beep(440, 0.1);
+        toast(audioOn ? "AUDIO UNHINGED. YOU ASKED FOR THIS." : "AUDIO MUTED. THE TOILETS RESPECT YOUR BOUNDARIES.");
+      });
 
-    particles = particles.filter(p => p.life > 0 && p.y < canvas.height + 30);
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          closeOverlay("konamiOverlay");
+          closeOverlay("secretOverlay");
+        }
+        konami.push(e.key.length === 1 ? e.key.toLowerCase() : e.key);
+        if (konami.length > KONAMI.length) konami.shift();
+        if (KONAMI.every(function (key, i) { return konami[i] === key; })) {
+          konami = [];
+          openOverlay("konamiOverlay");
+          document.body.classList.add("sigma-mode");
+          toast("KONAMI CODE. ADMIN RIZZ GRANTED.");
+        }
+      });
 
-    particles.forEach(p => {
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vy += .035;
-      p.rotation += p.rotationSpeed;
-      p.life--;
+      $all("[data-secret]").forEach(function (el) {
+        el.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toast(el.getAttribute("data-secret"));
+          }
+        });
+      });
 
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rotation * Math.PI / 180);
-      ctx.fillStyle = p.color;
-      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * .65);
-      ctx.restore();
-    });
-
-    if (particles.length) {
-      animationId = requestAnimationFrame(animateConfetti);
-    } else {
-      animationId = null;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-    }
-  }
-
-  // ==========================================
-  // RANDOM FLOATING EMOJI
-  // ==========================================
-
-  const floatingEmojis = ["💀", "🗿", "🔥", "😭", "✨", "🍷"];
-
-  function createFloatingEmoji() {
-    if (document.hidden || reducedMotion) return;
-
-    const emoji = document.createElement("span");
-
-    emoji.textContent = floatingEmojis[
-      Math.floor(Math.random() * floatingEmojis.length)
-    ];
-
-    Object.assign(emoji.style, {
-      position: "fixed",
-      left: Math.random() * 95 + "vw",
-      bottom: "-30px",
-      fontSize: Math.random() * 20 + 15 + "px",
-      pointerEvents: "none",
-      zIndex: "90",
-      opacity: ".7",
-      transition: "transform 5s linear, opacity 5s linear"
-    });
-
-    document.body.appendChild(emoji);
-
-    requestAnimationFrame(() => {
-      emoji.style.transform = "translateY(-110vh) rotate(360deg)";
-      emoji.style.opacity = "0";
-    });
-
-    setTimeout(() => emoji.remove(), 5200);
-  }
-
-  setInterval(createFloatingEmoji, 4500);
-
-  // ==========================================
-  // SECRET KEYBOARD MESSAGES
-  // ==========================================
-
-  let typingBuffer = "";
-
-  document.addEventListener("keydown", event => {
-    if (event.target.matches("input, textarea, select")) return;
-
-    if (event.key.length === 1) {
-      typingBuffer = (typingBuffer + event.key.toLowerCase()).slice(-20);
-
-      if (typingBuffer.endsWith("skibidi")) {
-        showToast("🗿 SKIBIDI LANGUAGE DETECTED. +500 AURA.");
-        launchConfetti(35);
-        typingBuffer = "";
+      function scheduleChaos() {
+        window.clearTimeout(notifyTimer);
+        window.clearTimeout(emojiTimer);
+        notifyTimer = window.setTimeout(function () {
+          toast(rand(notices));
+          scheduleChaos();
+        }, 9000 + Math.random() * 7000);
+        if (!reducedMotion) {
+          emojiTimer = window.setTimeout(spawnEmoji, 2500 + Math.random() * 2500);
+        }
       }
 
-      if (typingBuffer.endsWith("ohio")) {
-        triggerEvent(
-          "ONLY IN OHIO.",
-          "YOU HAVE SPOKEN THE FORBIDDEN WORD. THE PORTAL IS OPEN."
-        );
-        typingBuffer = "";
-      }
+      setupObserver();
+      setupCursor();
+      setupNav();
+      scheduleChaos();
+      window.setInterval(function () {
+        if (!reducedMotion) spawnEmoji();
+      }, 5200);
 
-      if (typingBuffer.endsWith("sigma")) {
-        showToast("CERTIFIED SIGMA MOMENT DETECTED.");
-        typingBuffer = "";
-      }
-    }
-  });
-
-  // ==========================================
-  // PERFORMANCE: PAUSE NONESSENTIAL ACTIVITY
-  // ==========================================
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      clearTimeout(notificationTimer);
-    } else {
-      scheduleNotification();
-    }
-  });
-
-})();
-</script>
-
+      window.setTimeout(function () {
+        toast("CHAT, IS THIS REAL?");
+      }, 1800);
+    })();
+  </script>
 </body>
 </html>
